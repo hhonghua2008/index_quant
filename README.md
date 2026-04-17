@@ -47,3 +47,4 @@ note:
 
 python pipeline/pipeline.py -c yamls/pipeline/pipeline_linux.yaml --start_date=20100101 --end_date=20250109
 
+# index_quant
