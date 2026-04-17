@@ -1,0 +1,89 @@
+data:
+  utype: CnDailyUniv
+  upath: /Users/hehonghua/workshop/end2end/stock_data/usim
+  start_date: 20100501
+  end_date: 20221230
+  backdays: 50
+  valid: ALLEF
+  base_data:
+    daily_H: return/vwap_ret.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_tvr: BaseData/tvr.npy
+    daily_volume: BaseData/volume.npy
+    daily_total_share: BaseData/total_share.npy
+    daily_float_share: BaseData/float_share.npy
+    daily_open_ret: BaseData/open_ret.npy
+    daily_close_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_tvr: daily_tvr
+  daily_volume: daily_volume
+  daily_open_ret: daily_open_ret
+  daily_close_ret: daily_close_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_float_ratio: daily_float_share / daily_total_share
+  daily_total_mv: daily_close * daily_total_share
+  daily_float_mv: daily_close * daily_float_share
+  daily_tvr_ratio: daily_tvr / daily_float_share / 100
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+groups:
+  sector: torch.where(sector < 0, sector.new_tensor(0), sector + 1)
+  industry: torch.where(industry< 0, industry.new_tensor(0), industry + 1)
+expressions:
+- log1p(daily_volume)
+- neg(daily_vwap_ret)
+- ts_cmp(daily_mid;1)
+- ts_ratio(daily_low;2)
+- ts_ratio(daily_tvr;6)
+- ts_is_max(daily_mid;1)
+- ts_argmax(daily_close;5)
+- ts_cmp_all(daily_low;17)
+- ts_return(daily_volume;28)
+- ts_mean(daily_close_ret;17)
+- ts_wmean(daily_open_ret;28)
+- ts_lr_bias(daily_vwap_ret;1)
+- rdiff(daily_open,daily_close)
+- ts_std(log1p(daily_volume);8)
+- cs_zscore(daily_open;industry)
+- ts_std(ts_is_max(daily_mid;1);43)
+- ts_zscore(log1p(daily_volume);33)
+- div(ts_cmp(daily_mid;1),daily_low)
+- ts_diff_to_spread(daily_open_ret;4)
+- ts_rms_diff(log1p(daily_volume);15)
+- cs_mean(log1p(daily_volume);industry)
+- ts_auto_lr_res(log1p(daily_volume);15)
+- ts_sum(ts_mean(daily_close_ret;17);16)
+- ts_auto_lr_pred(log1p(daily_volume);17)
+- mul(ts_return(daily_volume;28),daily_mid)
+- ts_return(ts_mean(daily_close_ret;17);21)
+- ts_bollinger_relative_count(daily_close;29)
+- ts_lw_mean(rdiff(daily_open,daily_close);6)
+- div(log1p(daily_volume),ts_cmp(daily_mid;1))
+- mul(ts_cmp_all(daily_low;17),ts_cmp(daily_mid;1))
+delay: 0
+path: ./stock_data/features/fea_tech_v1/features.npy
+transform:
+- CsZscoreTransform
+fast: false
+tradedays_path: null
+device: cpu
+periods: []
+data_type: feature
+

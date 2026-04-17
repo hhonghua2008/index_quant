@@ -1,0 +1,390 @@
+data:
+  utype: DailyUniv
+  upath: /Users/hehonghua/workshop/backup_for_e2e/run_dir/offline/usim/
+  start_date: 20230101
+  end_date: 20241231
+  backdays: 150
+  valid: ALLEF
+  device: cpu  # 数据加载时使用 CPU
+  base_data:
+    daily_H_open: return/open_ret_2d.npy
+    daily_M_open: return/open_ret_5d.npy
+    daily_L_open: return/open_ret_21d.npy
+    daily_H_vwap: return/vwap_ret_2d.npy
+    daily_M_vwap: return/vwap_ret_5d.npy
+    daily_L_vwap: return/vwap_ret_21d.npy
+    daily_close_vol: BaseData/close_volatility.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_close_prev: BaseData/close_prev.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+    daily_open_ret: BaseData/open_ret.npy
+    daily_tvr: BaseData/tvr.npy
+    daily_tvr_f: BaseData/tvr_f.npy
+    daily_volume_ratio: BaseData/volume_ratio.npy
+    daily_pe: BaseData/pe.npy
+    daily_pe_ttm: BaseData/pe_ttm.npy
+    daily_pb: BaseData/pb.npy
+    daily_ps: BaseData/ps.npy
+    daily_ps_ttm: BaseData/ps_ttm.npy
+    daily_dv_ratio: BaseData/dv_ratio.npy
+    daily_dv_ttm: BaseData/dv_ttm.npy
+    daily_total_share: BaseData/total_share.npy
+    daily_float_share: BaseData/float_share.npy
+    daily_free_share: BaseData/free_share.npy
+    daily_total_mv: BaseData/total_mv.npy
+    daily_circ_mv: BaseData/circ_mv.npy
+    daily_turnover_rate: BaseData/turnover_rate.npy
+    daily_adj_factor: BaseData/adj_factor.npy
+    # 财务字段
+    eps: BaseData/eps.npy
+    dt_eps: BaseData/dt_eps.npy
+    total_revenue_ps: BaseData/total_revenue_ps.npy
+    revenue_ps: BaseData/revenue_ps.npy
+    capital_rese_ps: BaseData/capital_rese_ps.npy
+    surplus_rese_ps: BaseData/surplus_rese_ps.npy
+    undist_profit_ps: BaseData/undist_profit_ps.npy
+    diluted2_eps: BaseData/diluted2_eps.npy
+    bps: BaseData/bps.npy
+    ocfps: BaseData/ocfps.npy
+    retainedps: BaseData/retainedps.npy
+    cfps: BaseData/cfps.npy
+    ebit_ps: BaseData/ebit_ps.npy
+    fcff_ps: BaseData/fcff_ps.npy
+    fcfe_ps: BaseData/fcfe_ps.npy
+    extra_item: BaseData/extra_item.npy
+    profit_dedt: BaseData/profit_dedt.npy
+    gross_margin: BaseData/gross_margin.npy
+    op_income: BaseData/op_income.npy
+    ebit: BaseData/ebit.npy
+    ebitda: BaseData/ebitda.npy
+    fcff: BaseData/fcff.npy
+    fcfe: BaseData/fcfe.npy
+    current_ratio: BaseData/current_ratio.npy
+    quick_ratio: BaseData/quick_ratio.npy
+    cash_ratio: BaseData/cash_ratio.npy
+    ar_turn: BaseData/ar_turn.npy
+    ca_turn: BaseData/ca_turn.npy
+    fa_turn: BaseData/fa_turn.npy
+    assets_turn: BaseData/assets_turn.npy
+    current_exint: BaseData/current_exint.npy
+    noncurrent_exint: BaseData/noncurrent_exint.npy
+    interestdebt: BaseData/interestdebt.npy
+    netdebt: BaseData/netdebt.npy
+    tangible_asset: BaseData/tangible_asset.npy
+    working_capital: BaseData/working_capital.npy
+    networking_capital: BaseData/networking_capital.npy
+    invest_capital: BaseData/invest_capital.npy
+    retained_earnings: BaseData/retained_earnings.npy
+    fixed_assets: BaseData/fixed_assets.npy
+    netprofit_margin: BaseData/netprofit_margin.npy
+    grossprofit_margin: BaseData/grossprofit_margin.npy
+    cogs_of_sales: BaseData/cogs_of_sales.npy
+    expense_of_sales: BaseData/expense_of_sales.npy
+    profit_to_gr: BaseData/profit_to_gr.npy
+    saleexp_to_gr: BaseData/saleexp_to_gr.npy
+    adminexp_of_gr: BaseData/adminexp_of_gr.npy
+    finaexp_of_gr: BaseData/finaexp_of_gr.npy
+    impai_ttm: BaseData/impai_ttm.npy
+    gc_of_gr: BaseData/gc_of_gr.npy
+    op_of_gr: BaseData/op_of_gr.npy
+    ebit_of_gr: BaseData/ebit_of_gr.npy
+    profit_to_op: BaseData/profit_to_op.npy
+    roe: BaseData/roe.npy
+    roe_waa: BaseData/roe_waa.npy
+    roe_dt: BaseData/roe_dt.npy
+    roa: BaseData/roa.npy
+    npta: BaseData/npta.npy
+    roic: BaseData/roic.npy
+    roe_yearly: BaseData/roe_yearly.npy
+    roa2_yearly: BaseData/roa2_yearly.npy
+    roa_yearly: BaseData/roa_yearly.npy
+    roa_dp: BaseData/roa_dp.npy
+    debt_to_assets: BaseData/debt_to_assets.npy
+    assets_to_eqt: BaseData/assets_to_eqt.npy
+    dp_assets_to_eqt: BaseData/dp_assets_to_eqt.npy
+    ca_to_assets: BaseData/ca_to_assets.npy
+    nca_to_assets: BaseData/nca_to_assets.npy
+    tbassets_to_totalassets: BaseData/tbassets_to_totalassets.npy
+    int_to_talcap: BaseData/int_to_talcap.npy
+    eqt_to_talcapital: BaseData/eqt_to_talcapital.npy
+    currentdebt_to_debt: BaseData/currentdebt_to_debt.npy
+    longdeb_to_debt: BaseData/longdeb_to_debt.npy
+    ocf_to_shortdebt: BaseData/ocf_to_shortdebt.npy
+    debt_to_eqt: BaseData/debt_to_eqt.npy
+    eqt_to_debt: BaseData/eqt_to_debt.npy
+    eqt_to_interestdebt: BaseData/eqt_to_interestdebt.npy
+    tangibleasset_to_debt: BaseData/tangibleasset_to_debt.npy
+    tangasset_to_intdebt: BaseData/tangasset_to_intdebt.npy
+    tangibleasset_to_netdebt: BaseData/tangibleasset_to_netdebt.npy
+    ocf_to_debt: BaseData/ocf_to_debt.npy
+    turn_days: BaseData/turn_days.npy
+    q_saleexp_to_gr: BaseData/q_saleexp_to_gr.npy
+    q_gc_to_gr: BaseData/q_gc_to_gr.npy
+    q_roe: BaseData/q_roe.npy
+    q_dt_roe: BaseData/q_dt_roe.npy
+    q_npta: BaseData/q_npta.npy
+    q_ocf_to_sales: BaseData/q_ocf_to_sales.npy
+    basic_eps_yoy: BaseData/basic_eps_yoy.npy
+    dt_eps_yoy: BaseData/dt_eps_yoy.npy
+    cfps_yoy: BaseData/cfps_yoy.npy
+    op_yoy: BaseData/op_yoy.npy
+    ebt_yoy: BaseData/ebt_yoy.npy
+    netprofit_yoy: BaseData/netprofit_yoy.npy
+    dt_netprofit_yoy: BaseData/dt_netprofit_yoy.npy
+    ocf_yoy: BaseData/ocf_yoy.npy
+    roe_yoy: BaseData/roe_yoy.npy
+    bps_yoy: BaseData/bps_yoy.npy
+    assets_yoy: BaseData/assets_yoy.npy
+    eqt_yoy: BaseData/eqt_yoy.npy
+    tr_yoy: BaseData/tr_yoy.npy
+    or_yoy: BaseData/or_yoy.npy
+    q_sales_yoy: BaseData/q_sales_yoy.npy
+    q_op_qoq: BaseData/q_op_qoq.npy
+    equity_yoy: BaseData/equity_yoy.npy
+
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/offline/rama/daily_m_finance.db
+    timeout: 100
+device: cpu  # 使用 CPU（性能测试显示对于小到中等张量，CPU 更快）
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_close_prev: daily_close_prev
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_open_ret: daily_open_ret
+  daily_tvr: daily_tvr
+  daily_tvr_f: daily_tvr_f
+  daily_volume_ratio: daily_volume_ratio
+  daily_pe: daily_pe
+  daily_pe_ttm: daily_pe_ttm
+  daily_pb: daily_pb
+  daily_ps: daily_ps
+  daily_ps_ttm: daily_ps_ttm
+  daily_dv_ratio: daily_dv_ratio
+  daily_dv_ttm: daily_dv_ttm
+  daily_total_share: daily_total_share
+  daily_float_share: daily_float_share
+  daily_free_share: daily_free_share
+  daily_total_mv: daily_total_mv
+  daily_circ_mv: daily_circ_mv
+  daily_turnover_rate: daily_turnover_rate
+  daily_adj_factor: daily_adj_factor
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+  # 计算标准化用的基础指标（用于财务字段标准化）
+  daily_total_revenue: total_revenue_ps * daily_total_share
+  daily_total_equity: bps * daily_total_share  # 总净资产 = 每股净资产 * 总股本
+  daily_total_assets: invest_capital  # 投入资本（总净资产 + 带息债务），作为总资产的代理
+  # 财务字段（原始值）
+  eps: eps
+  dt_eps: dt_eps
+  total_revenue_ps: total_revenue_ps
+  revenue_ps: revenue_ps
+  capital_rese_ps: capital_rese_ps
+  surplus_rese_ps: surplus_rese_ps
+  undist_profit_ps: undist_profit_ps
+  diluted2_eps: diluted2_eps
+  bps: bps
+  ocfps: ocfps
+  retainedps: retainedps
+  cfps: cfps
+  ebit_ps: ebit_ps
+  fcff_ps: fcff_ps
+  fcfe_ps: fcfe_ps
+  extra_item: extra_item
+  profit_dedt: profit_dedt
+  gross_margin: gross_margin
+  op_income: op_income
+  ebit: ebit
+  ebitda: ebitda
+  fcff: fcff
+  fcfe: fcfe
+  current_ratio: current_ratio
+  quick_ratio: quick_ratio
+  cash_ratio: cash_ratio
+  ar_turn: ar_turn
+  ca_turn: ca_turn
+  fa_turn: fa_turn
+  assets_turn: assets_turn
+  current_exint: current_exint
+  noncurrent_exint: noncurrent_exint
+  interestdebt: interestdebt
+  netdebt: netdebt
+  tangible_asset: tangible_asset
+  working_capital: working_capital
+  networking_capital: networking_capital
+  invest_capital: invest_capital
+  retained_earnings: retained_earnings
+  fixed_assets: fixed_assets
+  netprofit_margin: netprofit_margin
+  grossprofit_margin: grossprofit_margin
+  cogs_of_sales: cogs_of_sales
+  expense_of_sales: expense_of_sales
+  profit_to_gr: profit_to_gr
+  saleexp_to_gr: saleexp_to_gr
+  adminexp_of_gr: adminexp_of_gr
+  finaexp_of_gr: finaexp_of_gr
+  impai_ttm: impai_ttm
+  gc_of_gr: gc_of_gr
+  op_of_gr: op_of_gr
+  ebit_of_gr: ebit_of_gr
+  profit_to_op: profit_to_op
+  roe: roe
+  roe_waa: roe_waa
+  roe_dt: roe_dt
+  roa: roa
+  npta: npta
+  roic: roic
+  roe_yearly: roe_yearly
+  roa2_yearly: roa2_yearly
+  roa_yearly: roa_yearly
+  roa_dp: roa_dp
+  debt_to_assets: debt_to_assets
+  assets_to_eqt: assets_to_eqt
+  dp_assets_to_eqt: dp_assets_to_eqt
+  ca_to_assets: ca_to_assets
+  nca_to_assets: nca_to_assets
+  tbassets_to_totalassets: tbassets_to_totalassets
+  int_to_talcap: int_to_talcap
+  eqt_to_talcapital: eqt_to_talcapital
+  currentdebt_to_debt: currentdebt_to_debt
+  longdeb_to_debt: longdeb_to_debt
+  ocf_to_shortdebt: ocf_to_shortdebt
+  debt_to_eqt: debt_to_eqt
+  eqt_to_debt: eqt_to_debt
+  eqt_to_interestdebt: eqt_to_interestdebt
+  tangibleasset_to_debt: tangibleasset_to_debt
+  tangasset_to_intdebt: tangasset_to_intdebt
+  tangibleasset_to_netdebt: tangibleasset_to_netdebt
+  ocf_to_debt: ocf_to_debt
+  turn_days: turn_days
+  q_saleexp_to_gr: q_saleexp_to_gr
+  q_gc_to_gr: q_gc_to_gr
+  q_roe: q_roe
+  q_dt_roe: q_dt_roe
+  q_npta: q_npta
+  q_ocf_to_sales: q_ocf_to_sales
+  basic_eps_yoy: basic_eps_yoy
+  dt_eps_yoy: dt_eps_yoy
+  cfps_yoy: cfps_yoy
+  op_yoy: op_yoy
+  ebt_yoy: ebt_yoy
+  netprofit_yoy: netprofit_yoy
+  dt_netprofit_yoy: dt_netprofit_yoy
+  ocf_yoy: ocf_yoy
+  roe_yoy: roe_yoy
+  bps_yoy: bps_yoy
+  assets_yoy: assets_yoy
+  eqt_yoy: eqt_yoy
+  tr_yoy: tr_yoy
+  or_yoy: or_yoy
+  q_sales_yoy: q_sales_yoy
+  q_op_qoq: q_op_qoq
+  equity_yoy: equity_yoy
+  # 财务字段标准化版本（提高跨股票可比性）
+  # 利润/现金流类：除以总市值（标准化为市值比率）
+  extra_item_mv: extra_item / (daily_total_mv + 1e-8)
+  profit_dedt_mv: profit_dedt / (daily_total_mv + 1e-8)
+  gross_margin_mv: gross_margin / (daily_total_mv + 1e-8)
+  op_income_mv: op_income / (daily_total_mv + 1e-8)
+  ebit_mv: ebit / (daily_total_mv + 1e-8)
+  ebitda_mv: ebitda / (daily_total_mv + 1e-8)
+  fcff_mv: fcff / (daily_total_mv + 1e-8)
+  fcfe_mv: fcfe / (daily_total_mv + 1e-8)
+  retained_earnings_mv: retained_earnings / (daily_total_mv + 1e-8)
+  # 费用/成本类：除以营业收入（标准化为收入比率）
+  # 注意：这些字段如果已经是比率（如 cogs_of_sales），则不需要再标准化
+  # 资产/负债类：除以总资产（使用投入资本作为代理，包含债务）
+  current_exint_assets: current_exint / (daily_total_assets + 1e-8)
+  noncurrent_exint_assets: noncurrent_exint / (daily_total_assets + 1e-8)
+  interestdebt_assets: interestdebt / (daily_total_assets + 1e-8)
+  netdebt_assets: netdebt / (daily_total_assets + 1e-8)
+  tangible_asset_assets: tangible_asset / (daily_total_assets + 1e-8)
+  working_capital_assets: working_capital / (daily_total_assets + 1e-8)
+  networking_capital_assets: networking_capital / (daily_total_assets + 1e-8)
+  fixed_assets_assets: fixed_assets / (daily_total_assets + 1e-8)
+  # 资产/负债类：除以总净资产（更关注股东权益视角）
+  interestdebt_equity: interestdebt / (daily_total_equity + 1e-8)
+  netdebt_equity: netdebt / (daily_total_equity + 1e-8)
+  tangible_asset_equity: tangible_asset / (daily_total_equity + 1e-8)
+  working_capital_equity: working_capital / (daily_total_equity + 1e-8)
+  invest_capital_equity: invest_capital / (daily_total_equity + 1e-8)
+  retained_earnings_equity: retained_earnings / (daily_total_equity + 1e-8)
+  # 资产/负债类：除以总市值（另一种标准化方式，更关注市场价值）
+  interestdebt_mv: interestdebt / (daily_total_mv + 1e-8)
+  netdebt_mv: netdebt / (daily_total_mv + 1e-8)
+  tangible_asset_mv: tangible_asset / (daily_total_mv + 1e-8)
+  working_capital_mv: working_capital / (daily_total_mv + 1e-8)
+  invest_capital_mv: invest_capital / (daily_total_mv + 1e-8)
+
+groups:
+  sector: torch.where(sector < 0, sector.new_tensor(0), sector + 1)
+  industry: torch.where(industry< 0, industry.new_tensor(0), industry + 1)
+transform:
+- CsZscoreTransform
+target_transform:
+- CsZscoreTransform
+- type: ClipTransform
+  min: -100
+  max: 100
+target: daily_M_vwap
+delay: 0
+suggest:
+  functors:
+    - '*TsExtFunctor'
+    - '*TsDateFunctor'
+  candidates_per_round: 500
+  max_height: 4
+  max_alphas: 30
+  params:
+    csgroup:
+      type: categorical
+      kwargs:
+        choices:
+        - sector
+        - industry
+    weight:
+      type: float
+      kwargs:
+        low: 0
+        high: 1
+        step: 0.05
+    timestep:
+    - condition: issubclass(functor, rama.expressions.TsSlowFunctor)
+      type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    - type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    exponent:
+      type: float
+      kwargs:
+        low: 0.5
+        high: 2
+        log: true

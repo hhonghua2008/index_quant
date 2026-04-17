@@ -1,0 +1,71 @@
+# Index develop pipeline for day-level flattened multi-output modeling.
+
+train_start_date: 20130101
+train_end_date: 20241231
+eval_start_date: 20250101
+eval_end_date: 20251231
+predict_start_date: 20250101
+predict_end_date: 20260414
+
+backdays: 365
+
+base_dir: ./run_dir/index/flatten_multi
+resource_dir: resource/index_base
+
+downloader:
+  template: downloader.yaml
+
+usim:
+  template: usim.yaml
+
+rama:
+  label:
+    template: dump_index_label.yaml
+    output_dir: features/index_label
+  features:
+    - name: index_m
+      mine_template: rama_index_m.yaml
+      dump_template: dump_index_m_db.yaml
+      output_dir: features/index_m
+      db_name: index_m.db
+
+atom:
+  train_runner: Simple
+  predict_runner: Simple
+  cluster: Local
+  experiment_id: atom_index_flatten_multi
+  models:
+    - name: atom_index_flatten_multi
+      template: atom_index_flatten_multi.yaml
+      output_dir: predictions/pred_index_flatten_multi
+      csv_name: atom_index_flatten_multi.csv
+      feature_name: fea_index
+      feature_dir: features/index_m
+
+patch_atom:
+  script: scripts/patch_atom_shapes.py
+
+holds:
+  template: holds.yaml
+  pred_signals:
+    - file: predictions/atom_index_flatten_multi.csv
+      weight: 1.0
+
+backtest:
+  template: backtest.yaml
+
+trader:
+  template: trader.yaml
+
+steps:
+  #  - downloader
+  #  - usim
+  #  - rama_mine
+  #  - rama_label
+  #  - rama_dump
+  #  - patch_atom
+  #  - atom_train
+  #  - atom_predict
+  - holds
+  - backtest
+  - trader

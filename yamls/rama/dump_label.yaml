@@ -1,0 +1,55 @@
+data:
+  utype: DailyUniv
+  upath: /Users/hehonghua/workshop/backup_for_e2e/run_dir/offline/usim
+  start_date: 20210101
+  end_date: 20251231
+  backdays: 150
+  valid: ALLEF
+  base_data:
+    vwap_ret_2d: return/vwap_ret_2d.npy
+    vwap_ret_5d: return/vwap_ret_5d.npy
+    vwap_ret_21d: return/vwap_ret_21d.npy
+    open_ret_2d: return/open_ret_2d.npy
+    open_ret_5d: return/open_ret_5d.npy
+    open_ret_21d: return/open_ret_21d.npy
+    daily_close_vol: BaseData/close_volatility.npy
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+
+features:
+  daily_H_vwap: vwap_ret_2d
+  daily_M_vwap: vwap_ret_5d
+  daily_L_vwap: vwap_ret_21d
+  daily_H_open: open_ret_2d
+  daily_M_open: open_ret_5d
+  daily_L_open: open_ret_21d
+
+groups: {}
+expressions:
+- daily_H_vwap
+- daily_M_vwap
+- daily_L_vwap
+- daily_H_open
+- daily_M_open
+- daily_L_open
+
+
+delay: 0
+data_type: label
+path: ./run_dir/offline/features/daily_label/label.npy
+transform:
+- CsZscoreTransform
+- type: ClipTransform
+  min: -100
+  max: 100
+fast: false
+tradedays_path: null
+periods: []
+

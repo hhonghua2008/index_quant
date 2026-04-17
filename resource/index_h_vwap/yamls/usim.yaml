@@ -1,0 +1,34 @@
+# 指数窄宇宙 USIM（先完成 index downloader：index_daily → market/）
+# 用法: python usim/run.py -c resource/index/yamls/usim.yaml
+
+raw_data_path: ./run_dir/index/raw_data
+start_date: 20200101
+end_date: 20251231
+upath: ./run_dir/index/usim
+
+# 与股票全市场区分：不写 industry / 指数成分权重真实值，仅占位 + 等权 weight.npy
+etf_mode: true
+incremental_transform: true
+
+transform_market: true
+transform_finance: false
+
+index: {}
+
+volatility:
+  windows: [20, 60]
+  sources: [close, vwap]
+
+transformer:
+  fields:
+    open: open
+    high: high
+    low: low
+    close: close
+    close_prev: pre_close
+    change: change
+    pct_chg: pct_chg
+    vol: vol
+    amount: amount
+    adj_factor: adj_factor
+  finance_fields: {}

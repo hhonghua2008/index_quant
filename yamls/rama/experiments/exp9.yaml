@@ -1,0 +1,61 @@
+# 实验9: 2 天收益 + 行业中性
+data:
+  utype: DailyUniv
+  upath: /Users/hehonghua/workshop/backup_for_e2e/run_dir/offline/usim/
+  start_date: 20230101
+  end_date: 20241231
+  backdays: 150
+  valid: ALLEF
+  device: cpu
+  base_data:
+    daily_H_open: return/open_ret_2d.npy
+    daily_M_open: return/open_ret_5d.npy
+    daily_L_open: return/open_ret_21d.npy
+    daily_H_vwap: return/vwap_ret_2d.npy
+    daily_M_vwap: return/vwap_ret_5d.npy
+    daily_L_vwap: return/vwap_ret_21d.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+    daily_open_ret: BaseData/open_ret.npy
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/offline/rama/exp9.db
+    timeout: 100
+device: cpu
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_open_ret: daily_open_ret
+  daily_hl: (daily_high - daily_low) / 2
+
+groups:
+  sector: torch.where(sector < 0, sector.new_tensor(0), sector + 1)
+  industry: torch.where(industry< 0, industry.new_tensor(0), industry + 1)
+transform:
+- CsZscoreTransform
+target_transform:
+- CsZscoreTransform
+- type: ClipTransform
+  min: -100
+  max: 100
+target: daily_H_vwap
+delay: 0
+suggest:
+  functors:
+    - '*TsExtFunctor'
+    - '*TsDateFunctor'
+  candidates_per_round: 500
+  max_height: 4
+  max_alphas: 30

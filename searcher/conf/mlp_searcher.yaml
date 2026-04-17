@@ -1,0 +1,48 @@
+searcher: MLPModelSearcher
+base_yaml_path: 
+e2e_dir:
+yaml_dir:
+logs_dir:
+atom_log_dir:
+task_prefix:
+runner:
+n_trials:
+n_jobs:
+study_name:
+storage_db:
+labels:
+- daily_H
+basic_parameters:
+  data.train.batch_size:
+    type: int
+    min: 1024
+    max: 10240
+    step: 1024
+  data.train.sampler.down_sample:
+    type: int
+    min: 1
+    max: 5
+    step: 1
+net_parameters:
+  n_layers:
+    min: 1
+    max: 3
+  hidden_units:
+    min: 8
+    max: 1024
+    step: 8
+    times: 1
+  input_dropout:
+    min: 0.0
+    max: 0.9
+    step: 0.05
+  dropout_rate:
+    min: 0.0
+    max: 0.9
+    step: 0.05
+  feature_parameters:
+    input:
+    - nasnet
+    max_search_group_num: 1
+    base_input:
+      #    - nasnet 

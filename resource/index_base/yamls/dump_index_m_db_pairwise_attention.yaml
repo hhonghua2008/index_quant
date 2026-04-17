@@ -1,0 +1,101 @@
+# Rama Dump：与 dump_index_m_db.yaml 相同固定 expressions（DumpRunner 有表达式时不连库读 alpha）
+# 与 develop_pairwise_attention.yaml 的 base_dir 配套；index_develop_runner 会覆盖 upath/start/end/path/sql.database
+
+data:
+  utype: DailyUniv
+  upath: ./run_dir/index/usim
+  start_date: 20200101
+  end_date: 20251231
+  backdays: 60
+  valid: ALLEF
+  get_data: {}
+  base_data:
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_amount: BaseData/amount.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+    daily_close_vol: BaseData/close_volatility.npy
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/index/rama/index_m.db
+    timeout: 100
+
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_amount: daily_amount
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_close_vol: daily_close_vol
+  # 与 rama_index_m.yaml 中命名一致
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+
+expressions:
+  # === 原有动量/波动因子 ===
+  - ts_wmean(daily_vwap_ret;9)
+  - lerp(ts_wmean(daily_vwap_ret;9),daily_vwap_ret;0.35)
+  - ts_lw_mean(daily_vwap_ret;42)
+  - ts_rms_diff(ts_wmean(daily_vwap_ret;9);7)
+  - ts_l2_norm(daily_open;9)
+  - div(ts_l2_norm(daily_open;9),lerp(ts_wmean(daily_vwap_ret;9),daily_vwap_ret;0.35))
+  - ts_auto_lr_slope(ts_lw_mean(daily_vwap_ret;42);3)
+  - ts_minmax_norm(daily_open;1)
+  - ts_auto_lr_res(daily_ret;3)
+  - ts_minmax_norm(daily_volume;5)
+  - ts_return(ts_minmax_norm(daily_open;1);9)
+  - rdiff(daily_volume,ts_minmax_norm(daily_open;1))
+  - ts_asymmetry(daily_high;3)
+  - ts_return(rdiff(daily_volume,ts_minmax_norm(daily_open;1));24)
+  - ts_is_max(ts_asymmetry(daily_high;3);42)
+  - ts_is_max(daily_amount;2)
+  - ts_lr_bias(ts_wmean(daily_vwap_ret;9);48)
+  - ts_quantile_skew(ts_lr_bias(ts_wmean(daily_vwap_ret;9);48);2)
+  - ts_median_skew(rdiff(daily_volume,ts_minmax_norm(daily_open;1));1)
+  - ts_return(ts_auto_lr_slope(ts_lw_mean(daily_vwap_ret;42);3);11)
+  - ts_median_skew(daily_close_vol;3)
+  - ts_rms_diff(lerp(ts_wmean(daily_vwap_ret;9),daily_vwap_ret;0.35);18)
+  - ts_rms_diff(ts_minmax_norm(daily_volume;5);12)
+  - ts_is_max(ts_auto_lr_res(daily_ret;3);6)
+  - ts_bollinger_relative_count(daily_close_vol;12)
+  - ts_mean_abs_diff(ts_median_skew(daily_close_vol;3);23)
+  - ts_auto_lr_res(ts_is_max(ts_auto_lr_res(daily_ret;3);6);3)
+  - ts_lr_bias(ts_auto_lr_res(daily_ret;3);50)
+  - ts_return(ts_rms_diff(ts_minmax_norm(daily_volume;5);12);33)
+  - ts_ratio(ts_mean_abs_diff(ts_median_skew(daily_close_vol;3);23);5)
+  # === 新增：多周期动量对比（捕捉动量 vs 反转信号）===
+  - ts_return(daily_vwap_ret;5)
+  - ts_return(daily_vwap_ret;20)
+  - ts_return(daily_vwap_ret;60)
+  - rdiff(ts_wmean(daily_vwap_ret;5),ts_wmean(daily_vwap_ret;20))
+  - rdiff(ts_wmean(daily_vwap_ret;20),ts_wmean(daily_vwap_ret;60))
+  # === 新增：量价背离信号 ===
+  - rdiff(ts_return(daily_amount;5),ts_return(daily_vwap_ret;5))
+  - rdiff(ts_return(daily_amount;20),ts_return(daily_vwap_ret;20))
+  - ts_auto_lr_res(daily_amount;5)
+  # === 新增：波动率变化（近期 vs 长期波动率对比）===
+  - rdiff(daily_close_vol,ts_wmean(daily_close_vol;20))
+  - ts_return(daily_close_vol;10)
+  - ts_rms_diff(daily_close_vol;5)
+  # === 新增：K线内部相对强度 ===
+  - daily_hl
+  - daily_mid
+  - rdiff(daily_close,daily_open)
+  - div(daily_close_vol,ts_wmean(daily_close_vol;60))
+
+groups: {}
+max_alphas: 44
+transform:
+  - CsZscoreTransform
+delay: 0
+path: ./run_dir/index/features/index_m/features.npy
+data_type: feature

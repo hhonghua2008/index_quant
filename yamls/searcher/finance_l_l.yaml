@@ -1,0 +1,45 @@
+usim_path: ./run_dir/offline/usim
+base_yaml_path: ./yamls/sig2hold/sig2hold.yaml
+hold_dir: ./run_dir/offline/holds/
+train_start_date: 20230101
+train_end_date: 20231231
+eval_start_date: 20240101
+eval_end_date: 20241231
+yaml_dir: ./yamls/searcher/config/
+sig2hold_dir: ./
+task_prefix: finance_l_l
+capital: 1000000
+storage_db: db/finance_l_l.search
+study_name: finance_l_l
+n_trials: 50
+n_jobs: 10
+objectives:
+  - pnl
+directions:
+  - maximize
+signal_info:
+  daily_L: ./output/predictions/finance_l_l_pred.csv
+  #  daily_M: ./output/predictions/pred_mix_v1_m_signal.csv
+basic_parameters:
+  transaction_cost:
+    type: float
+    min: 0
+    max: 0.1
+    step: 0.005
+  formulation.hold_risk:
+    type: float
+    min: 0
+    max: 0.1
+    step: 0.005
+    #  signal_weight:
+    #    type: float_list
+    #    len: 2
+    #    min: 
+    #    - 0
+    #    - 0
+    #    max:
+    #    - 1.0
+    #    - 1.0
+    #    step:
+    #    - 0.01
+    #    - 0.01

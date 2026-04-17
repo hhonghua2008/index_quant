@@ -1,0 +1,14 @@
+# Windows env - conda packages only, pip deps installed separately with mirror
+# Usage: conda env create -f environment-windows.yml
+
+name: pytorch_env
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9.19
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - pyyaml=6.0.1
+  - pip

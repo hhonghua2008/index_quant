@@ -1,0 +1,201 @@
+data:
+  predict:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    is_cs: false
+    export_result_dir: ./run_dir/offline/atom/predictions/pred_daily_h_m/
+    export_result_per_batch: 100000000000
+    model_path: ./run_dir/offline/atom/checkpoint/daily_h_m.best.pth.tar
+    sample_list: &id001
+    - label
+    - fea_daily_h
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20250101
+    end_date: 20251231
+    #    start_idx: 346
+    #    end_idx: 590
+    stock_first: false
+    subdataset_list: &id002
+    - label:
+        data_path: /Users/hehonghua/workshop/backup_for_e2e/./run_dir/offline/features/daily_label
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 590
+        - 3644
+        - 6
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    - fea_daily_h:
+        data_path: /Users/hehonghua/workshop/backup_for_e2e/./run_dir/offline/features/daily_h
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 590
+        - 3644
+        - 30
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    username: hhhe
+    valid: /Users/hehonghua/workshop/backup_for_e2e/./run_dir/offline/features/daily_label/valid.npy
+    window: true
+
+  eval:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    is_cs: false
+    model_path: ./run_dir/offline/atom/checkpoint/daily_h_m.best.pth.tar
+    sample_list: *id001
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20250101
+    end_date: 20251231
+    #    start_idx: 346
+    #    end_idx: 590
+    stock_first: false
+    subdataset_list: *id002
+    username: hhhe
+    valid: /Users/hehonghua/workshop/backup_for_e2e/./run_dir/offline/features/daily_label/valid.npy
+    window: true
+  train:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    is_cs: false
+    sample_list: *id001
+    sampler:
+      shuffle: true
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20210101
+    end_date: 20241231
+    #    start_idx: 0
+    #    end_idx: 346
+    stock_first: false
+    subdataset_list: *id002
+    username: hhhe
+    valid: /Users/hehonghua/workshop/backup_for_e2e/./run_dir/offline/features/daily_label/valid.npy
+    window: true
+features:
+  all_features:
+  - fea_daily_h
+  feature_defs:
+    fea_daily_h:
+      dimension: 30
+      group:
+      - nasnet
+      - dense_feat
+      idx: 6
+      type: DenseFeat
+labels:
+  all_labels:
+  - daily_M_vwap
+  label_defs:
+    daily_H_vwap:
+      dtype: null
+      idx: 0
+      shape: 1
+      type: RegressionLabel
+    daily_M_vwap:
+      dtype: null
+      idx: 1
+      shape: 1
+      type: RegressionLabel
+    daily_L_vwap:
+      dtype: null
+      idx: 2
+      shape: 1
+      type: RegressionLabel
+main:
+  checkpoint_dir: ./run_dir/offline/atom/checkpoint
+  checkpoint_frq: 100batch
+  checkpoint_mode: dormant
+  early_stop: false
+  gpu_id: 0
+  log_level: INFO
+  logs_path: ./run_dir/offline/atom/logs/
+  logs_schema: ttt-line:logs
+  max_epochs: 10
+  mode: train
+  nfolder_rate: 0.1
+  output_group: default
+  output_path: ./run_dir/offline/atom/model/
+  runner:
+    checkpoint: StockCheckPoint
+    evaluator: StockEvaluator
+    preprocessor: StockPreProcessor
+    tracer: StockTracer
+    trainer: StockTrainer
+  save_best: true
+  save_best_metric: PearsonCorrelation
+  target_id_to_export: 0
+  tensorboard_path: ./run_dir/offline/atom/tensorboard
+  user_tensorboard: true
+  world_size: ENV_WORLD_SIZE
+model:
+  c_ratio: 0
+  dropout_rate: 0
+  embedding_type: CompactEmbedding
+  hidden_units:
+  - 1
+  input:
+  - nasnet
+  input_dropout: 0
+  log_feq: 10
+  # 权重初始化方式: 'zero' (默认, IC~0.25稳定), 'kaiming' (PyTorch默认, IC不稳定), 'normal' (IC~0.25稳定)
+  init_method: zero
+  loss_func:
+    length: 1
+    type: ScaledMSELoss
+  metrics:
+    IR: {}
+    LongICPlusIC:
+      long_weight: 2
+      rescale: true
+    PearsonCorrelation:
+      long_only: true
+    PearsonCorrelationAll:
+      avg_len: 1
+    FlattenIC:
+      avg_len: 1
+  name: daily_h_m
+  optimizer:
+    lr: 0.001
+    type: Adam
+  reduce_ratio: 0.8
+  seq_len: 1
+  task:
+    type: Regression
+    use_bias: false
+  type: LinearRegression
+  #  type: MLPHhhe 
+params:
+  loss_len: 1
+  num_targets: 1
+  reshape_metric: normal
+  runner_type: normal
+  seq_len: 1
+  window: true
+rolling_params:
+  base:
+    batch_size: 1024
+    optimizer:
+      lr: 0.0001
+      type: Adam
+      weight_decay: 1.0e-05
+  finetune:
+    batchdays: 60
+    batch_size: 1024
+    max_epochs: 1
+    optimizer:
+      lr: 2.0e-05
+      type: Adam
+      weight_decay: 1.0e-05
+    tiny_batch_size: 1024

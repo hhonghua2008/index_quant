@@ -1,0 +1,33 @@
+# 指数官方日线 + 指数日度估值（index_dailybasic）实验下载配置
+raw_data_path: ./run_dir/index/base_dailybasic_exp/raw_data
+start_date: 20130101
+end_date: 20260414
+incremental: true
+
+download_market: false
+download_etf_market: false
+download_index_market: true
+index_ts_codes:
+  - 000300.SH
+  - 000905.SH
+  - 000015.SH
+  - 399006.SZ
+  - 000510.SH
+  - 000852.SH
+  - 000985.SH
+  - 000906.SH
+  - 000688.SH
+  - 000685.SH
+
+# 使用 index_dailybasic（而非股票 daily_basic）
+download_daily_basic: true
+download_index_daily_basic: true
+
+download_finance: false
+download_industry: false
+download_index: false
+download_st_info: false
+
+downloader:
+  index: {}
+

@@ -1,0 +1,27 @@
+# Downloader 配置文件：从 tushare 下载原始数据到 raw_data
+# 用法: python downloader/run.py -c yamls/downloader/downloader.yaml
+
+# ==================== 基本配置 ====================
+raw_data_path: ./run_dir/offline/raw_data
+start_date: 20200101
+end_date: 20251231
+
+# ==================== 增量模式 ====================
+incremental: true  # 是否启用增量下载，默认 True
+
+# ==================== 下载控制 ====================
+download_market: true
+download_daily_basic: true
+download_finance: true
+download_industry: true
+download_index: true
+download_st_info: true
+
+# ==================== 指数配置 ====================
+# 指数名 -> Tushare 指数代码，用于 index_weight 下载成分股权重
+# 支持：HS300 沪深300, ZZ500 中证500, ZZ1000 中证1000, CYB 创业板指
+downloader:
+  index:
+    HS300: 000300.SH
+    ZZ500: 000905.SH
+    ZZ1000: 000852.SH

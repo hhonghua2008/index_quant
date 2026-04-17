@@ -1,0 +1,54 @@
+# index_base 实验配置（absolute_filter -> fallback）
+train_start_date: 20130101
+train_end_date: 20241231
+eval_start_date: 20250101
+eval_end_date: 20251231
+predict_start_date: 20250101
+predict_end_date: 20260414
+backdays: 365
+
+base_dir: ./run_dir/index/base_exp_abs_fallback
+resource_dir: resource/index_base
+
+downloader:
+  template: downloader.yaml
+usim:
+  template: usim.yaml
+  dir: ./run_dir/index/base/20260414/usim
+rama:
+  label:
+    template: dump_index_label.yaml
+    output_dir: features/index_label
+  features:
+    - name: index_m
+      mine_template: rama_index_m.yaml
+      dump_template: dump_index_m_db.yaml
+      output_dir: features/index_m
+      db_name: index_m.db
+atom:
+  train_runner: Simple
+  predict_runner: Simple
+  cluster: Local
+  experiment_id: atom_index
+  models:
+    - name: atom_index
+      template: atom_index.yaml
+      output_dir: predictions/pred_index
+      csv_name: atom_index.csv
+      feature_name: fea_index
+      feature_dir: features/index_m
+patch_atom:
+  script: scripts/patch_atom_shapes.py
+holds:
+  template: holds_exp_abs_fallback.yaml
+  pred_signals:
+    - file: ../../base/20260414/predictions/atom_index.csv
+      weight: 1.0
+backtest:
+  template: backtest.yaml
+trader:
+  template: trader.yaml
+steps:
+  - holds
+  - trader
+

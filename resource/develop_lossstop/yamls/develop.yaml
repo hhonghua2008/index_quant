@@ -1,0 +1,95 @@
+# 止损策略实验配置
+# 用法: python pipeline/develop.py --config resource/develop_lossstop/yamls/develop.yaml
+# 在 develop_weighted 基础上增加 holds 止损策略（pct 止损、时间止损、冷却期）
+
+# ==================== 日期配置（参考 develop.md）====================
+train_start_date: 20230101
+train_end_date: 20241231
+eval_start_date: 20250101
+eval_end_date: 20251231
+predict_start_date: 20250101
+predict_end_date: 20260312
+
+backdays: 365
+
+# ==================== 目录配置 ====================
+base_dir: ./run_dir/develop/lossstop
+resource_dir: resource/develop_lossstop
+
+# ==================== 模块配置（指定文件名，dir 为可选数据目录）====================
+downloader:
+  template: downloader.yaml
+  dir: ./run_dir/develop/raw_data
+
+usim:
+  template: usim.yaml
+  dir: ./run_dir/develop/usim
+
+rama:
+  # dir: ./run_dir/offline/rama
+  # 多 target 时配置以下两项，会替换 rama yaml 中的 target
+  # targets:
+  #   - daily_D3_vwap
+  #   - daily_M_vwap
+  #   - daily_L_vwap
+  # target_weights:
+  #   - 0.5
+  #   - 0.3
+  #   - 0.2
+  label:
+    template: dump_label.yaml
+  features:
+    - name: daily_m
+      mine_template: rama_daily_m.yaml
+      dump_template: dump_daily_m.yaml
+      output_dir: features/daily_m
+      db_name: daily_m.db
+
+atom:
+  # dir: ./run_dir/offline/develop/v10/20260228/atom
+  models:
+    - name: daily_m
+      template: atom_daily_m.yaml
+      model_output_dir: models  # 相对于 resource_dir
+      output_dir: predictions/pred_daily_m
+      csv_name: daily_m.csv
+      feature_name: fea_daily_m
+      feature_dir: features/daily_m
+
+holds:
+  template: holds.yaml
+  strategy: TopkDropoutStrategy
+  pred_signals:
+    - file: predictions/daily_m.csv
+      weight: 1.0
+  topk: 20
+  n_drop: 5
+  weight_method: equal
+  # 止损策略（需 usim_path 提供历史价格，pipeline 自动注入）
+  stop_loss:
+    enabled: false
+    cost_price_type: open   # open | vwap
+    pct_threshold: -0.05    # -5% 亏损止损
+    min_hold_days: 0       # 持有至少 N 天后才启用 pct 止损
+    time_stop_days: 5     # 持有 N 天仍亏损则清仓，0=不启用
+    cooldown_days: 20       # 止损后 N 天内不再买入该股，0=无冷却
+
+backtest:
+  template: backtest.yaml
+  # dir: ./run_dir/offline/develop/v10/20260228/holds  # 默认与 holds 同目录
+  split_date: [20251231]
+
+trader:
+  template: trader.yaml
+
+steps:
+  #  - downloader
+  #  - usim
+    #  - rama_mine
+    #- rama_dump
+    #- rama_label
+    #- atom_train
+    #- atom_predict
+  - holds
+  - backtest
+  - trader

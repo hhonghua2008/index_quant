@@ -1,0 +1,17 @@
+# 指数窄宇宙 Trader（hold_path、upath、日期由流水线写入 staged trader.yaml）
+# index_mode：支持 hold_top 负权重（空）；连续份额、不按 100 股；指数不按涨跌停限制成交
+
+upath: ''
+hold_path: ''
+start_date: null
+end_date: null
+init_cash: 1000000
+trade_fee: 0.0001
+sell_tax: 0.0001
+buy_price: open
+sell_price: open
+index_mode: true
+# 调仓名义 = 当日净值 × position_ratio（仅缩放目标份额，不提高 init_cash）。0.9≈九成仓，减轻连续买入时现金不足
+position_ratio: 0.9
+# 与 backtest 一致：分段汇总（develop 会从 backtest_options 写入 trader.yaml）
+split_date: [20251231]

@@ -1,0 +1,178 @@
+data:
+  eval:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    end_idx: 3150
+    is_cs: false
+    sample_list: &id001
+    - label
+    - fea_mix_v1
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_idx: 2910
+    stock_first: false
+    subdataset_list: &id002
+    - label:
+        data_path: /Users/hehonghua/workshop/end2end/stock_data/features/daily_label/
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 3401
+        - 5609
+        - 3
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    - fea_mix_v1:
+        data_path: /Users/hehonghua/workshop/end2end/stock_data/features/fea_mix_v1/
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 3401
+        - 5609
+        - 77
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    username: hhhe
+    valid: /Users/hehonghua/workshop/end2end/stock_data/features/daily_label/valid.npy
+    window: true
+  train:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    end_idx: 2910
+    is_cs: false
+    #    model_path: ./output/models/test.pth.tar
+    sample_list: *id001
+    sampler:
+      #      down_sample: 1
+      shuffle: true
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_idx: 0
+    stock_first: false
+    subdataset_list: *id002
+    username: hhhe
+    valid: /Users/hehonghua/workshop/end2end/stock_data/features/daily_label/valid.npy
+    window: true
+features:
+  all_features:
+  - fea_mix_v1
+  feature_defs:
+    fea_mix_v1:
+      dimension: 77
+      group:
+      - nasnet
+      - dense_feat
+      idx: 3
+      type: DenseFeat
+labels:
+  all_labels:
+  - daily_M
+  label_defs:
+    daily_H:
+      dtype: null
+      idx: 0
+      shape: 1
+      type: RegressionLabel
+    daily_M:
+      dtype: null
+      idx: 1
+      shape: 1
+      type: RegressionLabel
+    daily_L:
+      dtype: null
+      idx: 2
+      shape: 1
+      type: RegressionLabel
+
+main:
+  checkpoint_dir: output/checkpoint
+  checkpoint_frq: 100batch
+  checkpoint_mode: dormant
+  early_stop: false
+  gpu_id: 0
+  log_level: INFO
+  logs_path: output/logs/
+  logs_schema: ttt-line:logs
+  max_epochs: 5
+  mode: train
+  nfolder_rate: 0.1
+  output_group: default
+  output_path: ./output/model/
+  runner:
+    checkpoint: StockCheckPoint
+    evaluator: SimpleEvaluator
+    preprocessor: StockPreProcessor
+    tracer: SimpleTracer
+    #trainer: StockTrainer
+    trainer: SimpleTrainer
+  save_best: true
+  save_best_metric: LongICPlusIC
+  #  save_best_metric: PearsonCorrelationAll
+  target_id_to_export: 0
+  tensorboard_path: output/tensorboard
+  user_tensorboard: true
+  world_size: ENV_WORLD_SIZE
+model:
+  c_ratio: 0
+  dropout_rate: 0.32
+  #  ema_flag: false
+  #  ema_freq: 1
+  #  ema_update_alpha: 0.01
+  embedding_type: CompactEmbedding
+  hidden_units:
+  - 32
+  input:
+  - nasnet
+  input_dropout: 0.5
+  log_feq: 10
+  loss_func:
+    length: 1
+    type: ScaledMSELoss
+  metrics:
+    IR: {}
+    LongICPlusIC:
+      long_weight: 2
+      rescale: true
+    PearsonCorrelation:
+      long_only: true
+    PearsonCorrelationAll:
+      avg_len: 1
+  name: mix_v1_daily_m
+  optimizer:
+    lr: 0.0001
+    type: Adam
+    weight_decay: 1.0e-05
+  reduce_ratio: 0.8
+  seq_len: 1
+  task:
+    type: Regression
+    use_bias: false
+  type: MLPHhhe
+params:
+  loss_len: 1
+  num_targets: 1
+  reshape_metric: normal
+  runner_type: normal
+  seq_len: 1
+  window: true
+rolling_params:
+  base:
+    batch_size: 1024
+    optimizer:
+      lr: 0.0001
+      type: Adam
+      weight_decay: 1.0e-05
+  finetune:
+    batchdays: 60
+    batch_size: 1024
+    max_epochs: 1
+    optimizer:
+      lr: 2.0e-05
+      type: Adam
+      weight_decay: 1.0e-05
+    tiny_batch_size: 1024
+

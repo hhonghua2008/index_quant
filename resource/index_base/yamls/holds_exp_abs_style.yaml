@@ -1,0 +1,25 @@
+# index_base 实验配置：绝对收益过滤 + 风格集中约束
+base_dir: ./run_dir/index/base_exp_abs_style
+hold_output_dir: ./run_dir/index/base_exp_abs_style/holds
+hold_output: hold_top.csv
+
+strategy: TopkDropoutStrategy
+topk: 3
+n_drop: 2
+pred_path: null
+signal_smooth_n: 4
+weight_method: equal
+
+absolute_filter:
+  enabled: true
+  min_score: 0.0
+  mode: all_topk_below_threshold
+  action: cash
+
+style_constraint:
+  enabled: true
+  max_per_style: 1
+  groups:
+    small_growth: [399006.SZ, 000688.SH, 000852.SH]
+    large_core: [000300.SH, 000905.SH]
+

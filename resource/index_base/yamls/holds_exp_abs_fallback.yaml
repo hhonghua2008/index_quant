@@ -1,0 +1,19 @@
+# index_base 实验配置：绝对收益过滤（触发后切换 fallback_ticker）
+base_dir: ./run_dir/index/base_exp_abs_fallback
+hold_output_dir: ./run_dir/index/base_exp_abs_fallback/holds
+hold_output: hold_top.csv
+
+strategy: TopkDropoutStrategy
+topk: 3
+n_drop: 2
+pred_path: null
+signal_smooth_n: 4
+weight_method: equal
+
+absolute_filter:
+  enabled: true
+  min_score: 0.0
+  mode: all_topk_below_threshold
+  action: fallback
+  fallback_ticker: "511880.SH"
+

@@ -1,0 +1,24 @@
+# 回测配置（qlib HoldBasedStrategy）
+# 用法: python backtest/backtest.py --config ./yamls/backtest/backtest.yaml
+# 需先有 hold_top.csv（由 holds 生成）
+
+# ==================== 路径配置 ====================
+base_dir: ./run_dir/offline
+date: 20260212
+# 自动推导: usim_path=base_dir/date/usim, qlib_dir=base_dir/date/holds/qlib
+# output_dir=base_dir/date/holds, hold_path=base_dir/date/holds/hold_top.csv
+
+# ==================== 回测参数 ====================
+start_date: 20230101
+end_date: 20241231
+# 按日期切分多段分别计算 analysis，如 [20251231] 则分为 20250101-20251231 与 20260101-end_date
+split_date: [20251231]
+init_cash: 1000000
+trade_fee: 0.001
+sell_tax: 0.001
+benchmark: SH000300
+add_benchmark: true
+# TUSHARE_TOKEN 从 .env 读取
+deal_price: open
+limit_threshold: 0.095
+risk_degree: 1.0

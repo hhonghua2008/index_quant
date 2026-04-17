@@ -1,0 +1,51 @@
+# Rama Dump：特征从 SQLite 读表达式（需先 rama_mine 写入 index_m.db）
+# expressions 为空时 DumpRunner 从 sql 读 alpha
+# 用法: develop steps 含 rama_mine 时使用本文件作为 dump_template
+
+data:
+  utype: DailyUniv
+  upath: ./run_dir/index/usim
+  start_date: 20200101
+  end_date: 20251231
+  backdays: 60
+  valid: ALLEF
+  get_data: {}
+  base_data:
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_amount: BaseData/amount.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+    daily_close_vol: BaseData/close_volatility.npy
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/index/rama/index_m.db
+    timeout: 100
+
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_amount: daily_amount
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_close_vol: daily_close_vol
+  # 与 rama_index_m.yaml 中命名一致（该库仅由本分支 rama_mine 写入）
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+
+groups: {}
+expressions: []
+max_alphas: 30
+transform:
+  - CsZscoreTransform
+delay: 0
+path: ./run_dir/index/features/index_m/features.npy
+data_type: feature

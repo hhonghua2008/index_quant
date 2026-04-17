@@ -1,0 +1,15 @@
+data_dir: ./stock_data/
+run_dir: ./run_dir/
+start_date: 20110101
+end_date: 20241230
+download_base_yaml: ./yamls/usim/download.yaml
+convert_base_yaml: ./yamls/usim/convert.yaml
+rama_base_yaml:
+- ./yamls/rama/online.yaml
+- ./yamls/rama/online_label.yaml
+atom_base_yaml:
+- ./yamls/atom/cyb_daily_h.yaml
+  #- ./yamls/atom/online_mix_v1_daily_m.yaml
+  #- ./yamls/atom/online_mix_v1_daily_l.yaml
+sig2hold_base_yaml: ./yamls/sig2hold/online.yaml
+trader_base_yaml: ./yamls/trader/trader.yaml

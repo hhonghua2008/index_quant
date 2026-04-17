@@ -1,0 +1,18 @@
+#start_date: 20211116
+#end_date: 20250109
+#end_date: 20221230
+#end_date: 20220630
+upath: ./run_dir/offline/20251231/usim
+init_cash: 1000000
+#hold_path: stock_data/position/hold.csv
+#hold_path: stock_data/holds/test_36/hold.csv
+#hold_path: stock_data/holds/test_46/hold.csv
+#hold_path: stock_data/holds/test_39/hold.csv
+#hold_path: ./run_dir/offline/sig2hold/hold.csv
+#hold_path: ./run_dir/offline/sig2hold/shares.csv
+#hold_path: ./run_dir/offline/sig2hold/hold_top.csv
+hold_path: /Users/hehonghua/workshop/backup_for_e2e/run_dir/offline/20251231/holds/hold_top.csv
+trade_fee: 0.001  # 万分之三的手续费
+sell_tax: 0.001  # 万分之五的印花税（可选，默认0）
+buy_price: open # 买入价格类型：'vwap' 使用第二天的 VWAP 价格，'open' 使用第二天的 open 价格（默认 'open'）
+sell_price: open # 卖出价格类型：'vwap' 使用第二天的 VWAP 价格，'open' 使用第二天的 open 价格（默认 'open'）

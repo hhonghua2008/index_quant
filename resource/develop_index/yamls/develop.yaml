@@ -1,0 +1,105 @@
+# 指数候选池实验流程配置（develop + index_pool）
+# 用法: python pipeline/develop.py --config resource/develop_index/yamls/develop.yaml
+# 在 develop 基础上启用 index_pool，只交易 ZZ500 成分股
+
+# ==================== 日期配置（参考 develop.md）====================
+# train: rama 挖掘只用 train 数据；atom 训练用 train 数据
+# eval: atom 训练时的验证集
+# predict: rama dump 全量；atom predict、holds、backtest 用 predict 段
+train_start_date: 20200101
+train_end_date: 20241231
+eval_start_date: 20250101
+eval_end_date: 20251231
+predict_start_date: 20250101
+predict_end_date: 20260407
+
+backdays: 365
+
+# ==================== 目录配置 ====================
+base_dir: ./run_dir/develop/index/
+# 各模块 dir 可写在各自 section 中，未配置则默认用 base_dir 下的子目录
+# usim_raw_dir: 向后兼容，等同于 raw_data_dir
+resource_dir: resource/develop_index # 模块配置的 base，template 指 yamls 下文件名，model 相关指 models 下
+
+# ==================== 模块配置（指定文件名，dir 为可选数据目录）====================
+downloader:
+  template: downloader.yaml
+  dir: ./run_dir/develop/index/raw_data
+
+usim:
+  template: usim.yaml
+  dir: ./run_dir/develop/index/usim
+
+rama:
+  # dir: ./run_dir/offline/rama
+  # 多 target 时配置以下两项，会替换 rama yaml 中的 target
+  # targets:
+  #   - daily_D3_vwap
+  #   - daily_M_vwap
+  #   - daily_L_vwap
+  # target_weights:
+  #   - 0.5
+  #   - 0.3
+  #   - 0.2
+  label:
+    template: dump_label.yaml
+  features:
+    - name: daily_m
+      mine_template: rama_daily_m.yaml
+      dump_template: dump_daily_m.yaml
+      output_dir: features/daily_m
+      db_name: daily_m.db
+
+atom:
+  # dir: ./run_dir/offline/develop/v10/20260228/atom
+  models:
+    - name: daily_m
+      template: atom_daily_m.yaml
+      model_output_dir: models  # 相对于 resource_dir
+      output_dir: predictions/pred_daily_m
+      csv_name: daily_m.csv
+      feature_name: fea_daily_m
+      feature_dir: features/daily_m
+
+holds:
+  template: holds.yaml
+  # dir: ./run_dir/offline/develop_index/20260228/holds
+  strategy: TopkDropoutStrategy
+  pred_signals:
+    - file: predictions/daily_m.csv
+      weight: 1.0
+  topk: 20
+  n_drop: 5
+  weight_method: equal
+  # # 指数候选池（include/exclude 模式，需 usim_path 用于数据型指数）
+  # 数据型：HS300, ZZ500, ZZ1000 等（从 usim 加载 weight.npy）
+  # 规则型：CYB 创业板, KCB 科创板, BJ 北交所, SSE 上交所, SZE 深交所（按代码判断）
+
+  index_pool:
+    mode: exclude # exclude # include
+    indices: [CYB, KCB] # [HS300, ZZ500, ZZ1000, CYB, KCB]
+  # 类约束：每个类最多选 N 只（class_type: industry|trindustry|index）
+  max_stocks_per_class: 3
+  class_type: industry # index
+  class_indices: [ZZ500, HS300, ZZ1000, CYB, KCB]  # 仅 class_type=index 时
+
+
+backtest:
+  template: backtest.yaml
+  # dir: ./run_dir/offline/develop/v10/20260228/holds  # 默认与 holds 同目录
+  split_date: [20251231]
+
+trader:
+  template: trader.yaml
+
+steps:
+  - downloader
+  - usim
+    #  - rama_mine
+  - rama_dump
+  - rama_label
+  - atom_train
+  - atom_predict
+  - holds
+  - backtest
+  - trader

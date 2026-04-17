@@ -1,0 +1,91 @@
+data:
+  utype: DailyUniv
+  upath: /Users/hehonghua/workshop/backup_for_e2e/run_dir/offline/usim/
+  start_date: 20210101
+  end_date: 20251231
+  backdays: 150
+  valid: ALLEF
+  base_data:
+    daily_H: return/vwap_ret_2d.npy
+    daily_close_vol: next/close_volatility.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_close_prev: BaseData/close_prev.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+    daily_open_ret: BaseData/open_ret.npy
+    daily_tvr: BaseData/tvr.npy
+    daily_tvr_f: BaseData/tvr_f.npy
+    daily_volume_ratio: BaseData/volume_ratio.npy
+    daily_pe: BaseData/pe.npy
+    daily_pe_ttm: BaseData/pe_ttm.npy
+    daily_pb: BaseData/pb.npy
+    daily_ps: BaseData/ps.npy
+    daily_ps_ttm: BaseData/ps_ttm.npy
+    daily_dv_ratio: BaseData/dv_ratio.npy
+    daily_dv_ttm: BaseData/dv_ttm.npy
+    daily_total_share: BaseData/total_share.npy
+    daily_float_share: BaseData/float_share.npy
+    daily_free_share: BaseData/free_share.npy
+    daily_total_mv: BaseData/total_mv.npy
+    daily_circ_mv: BaseData/circ_mv.npy
+    daily_turnover_rate: BaseData/turnover_rate.npy
+    daily_adj_factor: BaseData/adj_factor.npy
+
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/offline/rama/daily_h.db
+    timeout: 100
+device: cpu  # 使用 CPU（性能测试显示对于小到中等张量，CPU 更快）
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_close_prev: daily_close_prev
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_open_ret: daily_open_ret
+  daily_tvr: daily_tvr
+  daily_tvr_f: daily_tvr_f
+  daily_volume_ratio: daily_volume_ratio
+  daily_pe: daily_pe
+  daily_pe_ttm: daily_pe_ttm
+  daily_pb: daily_pb
+  daily_ps: daily_ps
+  daily_ps_ttm: daily_ps_ttm
+  daily_dv_ratio: daily_dv_ratio
+  daily_dv_ttm: daily_dv_ttm
+  daily_total_share: daily_total_share
+  daily_float_share: daily_float_share
+  daily_free_share: daily_free_share
+  daily_total_mv: daily_total_mv
+  daily_circ_mv: daily_circ_mv
+  daily_turnover_rate: daily_turnover_rate
+  daily_adj_factor: daily_adj_factor
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+
+groups:
+  sector: torch.where(sector < 0, sector.new_tensor(0), sector + 1)
+  industry: torch.where(industry< 0, industry.new_tensor(0), industry + 1)
+transform:
+- CsZscoreTransform
+delay: 0
+path: ./run_dir/offline/features/daily_h/features.npy
+data_type: feature

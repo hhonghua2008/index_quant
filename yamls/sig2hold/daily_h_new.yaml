@@ -1,0 +1,84 @@
+start_date: 20250101
+end_date: 20251231
+capital: &capital 1000000
+signal:
+  - ./output/predictions/daily_h.csv
+signal_weight:
+  - 1.0
+pearson:
+  pearson_path: pearson
+  univ_path: ./run_dir/offline/usim
+  volatility: TRISK
+  commission_fee: 0.0005
+# Data paths (optional, defaults shown)
+tvr_path: BaseData/amount.npy
+close_price_path: BaseData/close.npy
+prev_close_price_path: BaseData/close_prev.npy
+# Trading parameters (optional, defaults shown)
+tvr_unit_multiplier: 1000  # TVR数据单位转换倍数（成交额单位是千）
+tvr_limit: 0.05  # TVR限制比例（±5%）
+# Signal processing parameters (optional, defaults shown)
+signal_clip_min: -10.0
+signal_clip_max: 10.0
+# Share rounding parameters (optional, defaults shown)
+share_round_unit: 100  # 股数取整单位（100股）
+exposure_defs:
+  hold_risk:
+    type: HoldRiskFormula
+  #  volatility:
+  #    risk_type: SRISK
+  #    type: VolatilityFormula
+    #  barra_risk_all:
+    #    hedge: ZZ500
+    #    industry: zxsector
+    #    type: BarraFormula
+    #  barra_risk_spec:
+    #    hedge: ZZ500
+    #    barra_factor: [SIZE, MOMENTUM]
+    #    industry: zxsector
+    #    type: BarraFormula
+    #  barra_risk_ind:
+    #    hedge: ZZ500
+    #    barra_factors: [IND]
+    #    industry: zxsector
+    #    output_array: true
+    #    type: BarraFormula
+    #  expotional_slippage:
+    #    capital: *capital
+    #    power_tvr: 2.0
+    #    risk_type: TRISK
+    #    ignore_rebuild: true
+    #    type: SlippageFormula
+    #  linear_slippage:
+    #    capital: *capital
+    #    output_array: true
+    #    ignore_rebuild: true
+    #    type: SlippageFormula
+    #  linear_hold:
+    #    capital: *capital
+    #    bound: 0.057
+    #    output_array: true
+    #    data: BaseData/tvr.npy
+    #    type: HoldCostFormula
+  total_hold:
+    abs: false
+    type: TotalHoldFormula
+  hold_range:
+    type: HoldRangeFormula
+transaction_cost: 0.001
+formulation:
+  #  barra_risk_all: 0.00553
+  #expotional_slippage: 5.73
+  #  volatility: 1306
+  hold_risk: 0.2
+constraints:
+  #barra_risk_spec: [null, 0.1]
+  #barra_risk_ind: [null, 0.1]
+  #linear_slippage: [null, 0.05]
+  #  linear_hold: [null, 0.057]
+  total_hold: [0, 0.9]
+  hold_range: [0.0, 0.2]
+  #metric: DIV(ADD(RET, SHARPE), TVR)
+metric: RET
+result_to: run_dir/offline/sig2hold/
+

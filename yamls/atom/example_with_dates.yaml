@@ -1,0 +1,187 @@
+# 示例：使用日期配置的 atom 配置文件
+# 
+# 这个配置文件展示了如何使用 start_date/end_date 代替 start_idx/end_idx
+# 优点：
+# 1. 不需要运行 gen_atom_config.py
+# 2. 配置更直观，使用日期而不是索引
+# 3. 数据文件更新后自动适配
+#
+# 注意：如果配置中有 start_date/end_date，会优先使用日期；
+#       如果没有日期配置，会使用 start_idx/end_idx（向后兼容）
+
+data:
+  # 数据文件的元信息（可选，优先从 metadata.json 读取）
+  # 如果 metadata.json 存在，这个配置会被忽略
+  data_file_date_range:
+    start_date: 20150801  # 数据文件开始日期
+    end_date: 20171231     # 数据文件结束日期
+    upath: /path/to/usim   # usim 路径（用于初始化 DailyUniv）
+  
+  train:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    
+    # 方式1：使用日期配置（推荐）
+    start_date: 20150801   # 训练开始日期
+    end_date: 20161231     # 训练结束日期
+    
+    # 方式2：使用索引配置（向后兼容，如果上面没有日期配置则使用这个）
+    # start_idx: 0
+    # end_idx: 500
+    
+    is_cs: false
+    sample_list:
+    - label
+    - fea_daily_h
+    sampler:
+      shuffle: true
+      type: DistributedBatchSampler
+    seq_len: 1
+    stock_first: false
+    subdataset_list:
+    - label:
+        data_path: ./run_dir/offline/features/daily_label/
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 3080
+        - 5609
+        - 3
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    - fea_daily_h:
+        data_path: ./run_dir/offline/features/daily_h_new/
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 3080
+        - 5609
+        - 200
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    username: hhhe
+    valid: ./run_dir/offline/features/daily_label/valid.npy
+    window: true
+  
+  eval:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    
+    # 方式1：使用日期配置（推荐）
+    start_date: 20170101   # 评估开始日期
+    end_date: 20171231     # 评估结束日期
+    
+    # 方式2：使用索引配置（向后兼容）
+    # start_idx: 500
+    # end_idx: 800
+    
+    is_cs: false
+    sample_list:
+    - label
+    - fea_daily_h
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    stock_first: false
+    subdataset_list:
+    - label:
+        data_path: ./run_dir/offline/features/daily_label/
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 3080
+        - 5609
+        - 3
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    - fea_daily_h:
+        data_path: ./run_dir/offline/features/daily_h_new/
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 3080
+        - 5609
+        - 200
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    username: hhhe
+    valid: ./run_dir/offline/features/daily_label/valid.npy
+    window: true
+  
+  predict:
+    batch_size: 10240
+    data_type: SuperDataSet
+    drop_if_all: false
+    
+    # 方式1：使用日期配置（推荐）
+    start_date: 20170101   # 预测开始日期
+    end_date: 20171231     # 预测结束日期
+    
+    # 方式2：使用索引配置（向后兼容）
+    # start_idx: 500
+    # end_idx: 800
+    
+    is_cs: false
+    sample_list:
+    - label
+    - fea_daily_h
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    stock_first: false
+    subdataset_list:
+    - label:
+        data_path: ./run_dir/offline/features/daily_label/
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 3080
+        - 5609
+        - 3
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    - fea_daily_h:
+        data_path: ./run_dir/offline/features/daily_h_new/
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 3080
+        - 5609
+        - 200
+        subdataset_type: PlainMetaSet
+        username: hhhe
+    username: hhhe
+    valid: ./run_dir/offline/features/daily_label/valid.npy
+    window: true
+    export_result_dir: ./output/predictions/
+    export_result_per_batch: 100000000000
+    model_path: ./output/checkpoint/best.pth.tar
+
+features:
+  all_features:
+  - fea_daily_h
+  feature_defs:
+    fea_daily_h:
+      dimension: 200
+      group:
+      - nasnet
+      - dense_feat
+      idx: 1
+      type: DenseFeat
+
+labels:
+  all_labels:
+  - daily_H
+  label_defs:
+    daily_H:
+      dtype: null
+      idx: 0
+      shape: 1
+      type: RegressionLabel
+
+main:
+  checkpoint_dir: output/checkpoint

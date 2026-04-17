@@ -1,0 +1,14 @@
+# Trader 持仓分析配置
+# hold_path、upath、start_date、end_date 由 develop.py 自动填充
+
+upath: ''
+hold_path: ''
+start_date: null
+end_date: null
+init_cash: 1000000
+trade_fee: 0.001
+sell_tax: 0.001
+# 与 backtest 一致：分段汇总（develop 会从 backtest_options 写入 trader.yaml）
+# split_date: [20251231]
+buy_price: open
+sell_price: open

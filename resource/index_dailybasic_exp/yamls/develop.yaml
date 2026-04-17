@@ -1,0 +1,67 @@
+train_start_date: 20130101
+train_end_date: 20241231
+eval_start_date: 20250101
+eval_end_date: 20251231
+predict_start_date: 20250101
+predict_end_date: 20260414
+backdays: 365
+
+base_dir: ./run_dir/index/dailybasic_exp
+resource_dir: resource/index_dailybasic_exp
+
+downloader:
+  template: downloader.yaml
+
+usim:
+  template: usim.yaml
+
+rama:
+  label:
+    template: dump_index_label.yaml
+    output_dir: features/index_label
+  features:
+    - name: index_m
+      mine_template: rama_index_m.yaml
+      dump_template: dump_index_m_db.yaml
+      output_dir: features/index_m
+      db_name: index_m_dailybasic.db
+
+atom:
+  train_runner: Simple
+  predict_runner: Simple
+  cluster: Local
+  experiment_id: atom_index_dailybasic
+  models:
+    - name: atom_index_dailybasic
+      template: atom_index.yaml
+      output_dir: predictions
+      csv_name: atom_index_dailybasic.csv
+      feature_name: fea_index
+      feature_dir: features/index_m
+
+patch_atom:
+  script: patch_atom_shapes.py
+
+holds:
+  template: holds.yaml
+  pred_signals:
+    - file: atom_index_dailybasic.csv
+      weight: 1.0
+
+backtest:
+  template: backtest.yaml
+
+trader:
+  template: trader.yaml
+
+steps:
+  #  - downloader
+  #  - usim
+  #  - rama_mine
+  #  - rama_label
+  - rama_dump
+  - patch_atom
+  - atom_train
+  - atom_predict
+  - holds
+  - trader

@@ -1,0 +1,18 @@
+# index_base 实验配置：绝对收益过滤（触发后空仓）
+base_dir: ./run_dir/index/base_exp_abs_cash
+hold_output_dir: ./run_dir/index/base_exp_abs_cash/holds
+hold_output: hold_top.csv
+
+strategy: TopkDropoutStrategy
+topk: 3
+n_drop: 2
+pred_path: null
+signal_smooth_n: 4
+weight_method: equal
+
+absolute_filter:
+  enabled: true
+  min_score: 0.0
+  mode: all_topk_below_threshold
+  action: cash
+

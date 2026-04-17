@@ -1,0 +1,62 @@
+# Windows deps - no Linux-only packages (pexpect, ptyprocess, etc)
+
+# Core ML/Scientific Computing
+torch==2.4.1
+torchvision==0.19.1
+torchaudio==2.4.1
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.6.0
+xgboost==2.1.4
+
+# Data Processing
+pyarrow==16.1.0
+pyqlib>=0.9.0  # qlib 回测（backtest 步骤）
+fastparquet==2024.2.0
+tushare==1.4.13
+rqdatac==3.1.2
+
+# ATOM (torch.utils.tensorboard, checkpoint encryption)
+tensorboard>=2.17.0
+cryptography>=43.0.0
+
+# Visualization
+matplotlib==3.9.4
+seaborn==0.13.2
+matplotlib-inline==0.1.7
+
+# Optimization
+cvxpy==1.6.0
+optuna==4.1.0
+clarabel==0.9.0
+scs==3.2.7
+osqp==0.6.2
+
+# futu-api compatibility (futu OpenD SDK needs protobuf<=3.20.x)
+protobuf<=3.20.3
+
+# Utilities
+python-dotenv==1.0.1
+pyyaml==6.0.1
+requests==2.32.3
+tqdm==4.67.1
+colorlog==6.9.0
+python-json-logger==3.2.1
+python-rapidjson==1.20
+simplejson==3.19.3
+
+# greenlet: use wheel to avoid C++ build on Windows (ipython dep)
+greenlet>=3.0.3
+
+# Jupyter/IPython (pywinpty on Windows)
+ipython==8.18.1
+ipykernel==6.29.5
+jupyterlab==4.3.4
+notebook==7.3.1
+pywinpty>=2.0.0; sys_platform == 'win32'
+
+# Other dependencies
+platformdirs==4.3.6
+psutil==6.1.0
+# pexpect, ptyprocess - Linux/macOS only

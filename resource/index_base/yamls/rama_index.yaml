@@ -1,0 +1,96 @@
+# Rama Beamsearch：指数窄宇宙特征挖掘（无行业）；target = daily_M_vwap（5 日）
+# 路径与日期由 pipeline/index_develop_runner.py 写入 staging
+
+data:
+  utype: DailyUniv
+  upath: ./run_dir/index/usim
+  start_date: 20200101
+  end_date: 20241231
+  backdays: 60
+  valid: ALLEF
+  device: cpu
+  get_data: {}
+  base_data:
+    daily_H_vwap: return/vwap_ret_2d.npy
+    daily_M_vwap: return/vwap_ret_5d.npy
+    daily_close_vol: BaseData/close_volatility.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_amount: BaseData/amount.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/index/rama/index.db
+    timeout: 100
+
+device: cpu
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_amount: daily_amount
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_close_vol: daily_close_vol
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+
+groups:
+  univ: torch.zeros(daily_close.shape[0], daily_close.shape[1], dtype=torch.long, device=daily_close.device)
+
+transform:
+  - CsZscoreTransform
+target_transform:
+  - CsZscoreTransform
+  - type: ClipTransform
+    min: -100
+    max: 100
+
+target: daily_H_vwap
+delay: 0
+
+suggest:
+  functors:
+    - '*TsExtFunctor'
+    - '*TsDateFunctor'
+  candidates_per_round: 500
+  max_height: 4
+  max_alphas: 30
+  params:
+    csgroup:
+      type: categorical
+      kwargs:
+        choices:
+          - univ
+    weight:
+      type: float
+      kwargs:
+        low: 0
+        high: 1
+        step: 0.05
+    timestep:
+    - condition: issubclass(functor, rama.expressions.TsSlowFunctor)
+      type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    - type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    exponent:
+      type: float
+      kwargs:
+        low: 0.5
+        high: 2
+        log: true

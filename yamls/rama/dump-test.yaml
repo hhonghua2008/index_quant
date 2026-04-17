@@ -1,0 +1,109 @@
+data:
+  utype: CnDailyUniv
+  upath: /Users/hehonghua/workshop/end2end/stock_data/usim
+  start_date: 20100501
+  end_date: 20241231
+  backdays: 50
+  valid: ALLEF
+  base_data:
+    daily_H: return/vwap_ret.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_tvr: BaseData/tvr.npy
+    daily_volume: BaseData/volume.npy
+    daily_total_share: BaseData/total_share.npy
+    daily_float_share: BaseData/float_share.npy
+    daily_open_ret: BaseData/open_ret.npy
+    daily_close_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_tvr: daily_tvr
+  daily_volume: daily_volume
+  daily_open_ret: daily_open_ret
+  daily_close_ret: daily_close_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_float_ratio: daily_float_share / daily_total_share
+  daily_total_mv: daily_close * daily_total_share
+  daily_float_mv: daily_close * daily_float_share
+  daily_tvr_ratio: daily_tvr / daily_float_share / 100
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+groups:
+  sector: torch.where(sector < 0, sector.new_tensor(0), sector + 1)
+  industry: torch.where(industry< 0, industry.new_tensor(0), industry + 1)
+expressions:
+- sgn(daily_hl)
+- abs(daily_mid)
+- log1p(daily_volume)
+- ts_std(daily_high;38)
+- ts_spread(daily_low;2)
+- ts_argmin(daily_high;33)
+- ts_return(daily_volume;3)
+- sub(daily_low,daily_close)
+- ts_argmax(sgn(daily_hl);9)
+- ts_argmax(daily_open_ret;5)
+- ts_lr_pred(daily_volume;45)
+- ts_lr_res(daily_open_ret;6)
+- ts_mean(daily_close_ret;29)
+- rdiff(daily_tvr,daily_close)
+- ts_lr_bias(daily_vwap_ret;1)
+- ts_return(daily_close_ret;5)
+- min(sgn(daily_hl),daily_open)
+- ts_lr_res(daily_close_ret;19)
+- ts_minmax_norm(daily_open;21)
+- ts_std(log1p(daily_volume);4)
+- ts_lr_pred(daily_close_ret;32)
+- ts_std(log1p(daily_volume);38)
+- cs_zscore(daily_close;industry)
+- sgn(sub(daily_low,daily_close))
+- min(daily_close,daily_close_ret)
+- ts_lr_res(log1p(daily_volume);1)
+- cmp(sgn(daily_hl),daily_vwap_ret)
+- div(daily_vwap_ret,abs(daily_mid))
+- max(sgn(daily_hl),daily_close_ret)
+- div(daily_vwap_ret,daily_close_ret)
+- cs_mean(log1p(daily_volume);industry)
+- ts_mean(ts_return(daily_volume;3);22)
+- ts_delay(sub(daily_low,daily_close);2)
+- pow(ts_lr_res(daily_close_ret;19);0.88)
+- ts_min(ts_lr_res(daily_close_ret;19);4)
+- ts_return(sub(daily_low,daily_close);3)
+- ts_lr_pred(sub(daily_low,daily_close);1)
+- ts_lr_res(ts_mean(daily_close_ret;29);5)
+- ts_delay(ts_lr_res(daily_close_ret;19);3)
+- ts_lr_bias(ts_mean(daily_close_ret;29);2)
+- ts_lr_bias(ts_lr_res(daily_open_ret;6);23)
+- ts_return(rdiff(daily_tvr,daily_close);29)
+- div(daily_close,ts_lr_pred(daily_volume;45))
+- rdiff(sub(daily_low,daily_close),daily_open)
+- cs_mean(ts_lr_pred(daily_close_ret;32);sector)
+- div(ts_mean(daily_close_ret;29),sgn(daily_hl))
+- cmp(daily_close_ret,ts_mean(daily_close_ret;29))
+- min(sgn(daily_hl),ts_lr_pred(daily_close_ret;32))
+- rdiff(ts_std(daily_high;38),ts_mean(daily_close_ret;29))
+- mul(sub(daily_low,daily_close),ts_lr_res(daily_close_ret;19))
+delay: 0
+path: ./stock_data/features/fea_test/features.npy
+transform:
+- CsZscoreTransform
+fast: false
+tradedays_path: null
+device: cpu
+periods: []
+data_type: feature
+

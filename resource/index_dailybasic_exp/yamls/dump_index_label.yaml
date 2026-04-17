@@ -1,0 +1,60 @@
+data:
+  utype: DailyUniv
+  upath: ./run_dir/index/dailybasic_exp/usim
+  start_date: 20200101
+  end_date: 20251231
+  backdays: 60
+  valid: ALLEF
+  get_data: {}
+  base_data:
+    vwap_ret_D2: return/vwap_ret_2d.npy
+    vwap_ret_D5: return/vwap_ret_5d.npy
+    vwap_ret_D21: return/vwap_ret_21d.npy
+    vwap_ret_D3: return/vwap_ret_3d.npy
+    vwap_ret_D4: return/vwap_ret_4d.npy
+    vwap_ret_D6: return/vwap_ret_6d.npy
+    vwap_ret_D7: return/vwap_ret_7d.npy
+    vwap_ret_D8: return/vwap_ret_8d.npy
+    vwap_ret_D9: return/vwap_ret_9d.npy
+    vwap_ret_D10: return/vwap_ret_10d.npy
+    vwap_ret_D15: return/vwap_ret_15d.npy
+    daily_close_vol: BaseData/close_volatility.npy
+
+features:
+  daily_H_vwap: vwap_ret_D2
+  daily_M_vwap: vwap_ret_D5
+  daily_L_vwap: vwap_ret_D21
+  daily_D3_vwap: vwap_ret_D3
+  daily_D4_vwap: vwap_ret_D4
+  daily_D6_vwap: vwap_ret_D6
+  daily_D7_vwap: vwap_ret_D7
+  daily_D8_vwap: vwap_ret_D8
+  daily_D9_vwap: vwap_ret_D9
+  daily_D10_vwap: vwap_ret_D10
+  daily_D15_vwap: vwap_ret_D15
+
+groups: {}
+expressions:
+  - daily_H_vwap
+  - daily_M_vwap
+  - daily_L_vwap
+  - daily_D3_vwap
+  - daily_D4_vwap
+  - daily_D6_vwap
+  - daily_D7_vwap
+  - daily_D8_vwap
+  - daily_D9_vwap
+  - daily_D10_vwap
+  - daily_D15_vwap
+
+delay: 0
+data_type: label
+path: ./run_dir/index/dailybasic_exp/features/index_label/label.npy
+transform:
+  - CsZscoreTransform
+  - type: ClipTransform
+    min: -100
+    max: 100
+fast: false
+tradedays_path: null
+periods: []

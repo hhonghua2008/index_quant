@@ -1,0 +1,138 @@
+data:
+  utype: DailyUniv
+  upath: ./run_dir/index/dailybasic_exp/usim
+  start_date: 20130101
+  end_date: 20241231
+  backdays: 60
+  valid: ALLEF
+  device: cpu
+  get_data: {}
+  base_data:
+    daily_H_vwap: return/vwap_ret_2d.npy
+    daily_M_vwap: return/vwap_ret_5d.npy
+    daily_close_vol: BaseData/close_volatility.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_amount: BaseData/amount.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+    turnover_rate: BaseData/turnover_rate.npy
+    pe: BaseData/pe.npy
+    pe_ttm: BaseData/pe_ttm.npy
+    pb: BaseData/pb.npy
+    total_mv: BaseData/total_mv.npy
+    circ_mv: BaseData/circ_mv.npy
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/index/dailybasic_exp/rama/index_m_dailybasic.db
+    timeout: 100
+
+device: cpu
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_amount: daily_amount
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_close_vol: daily_close_vol
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+  turnover_rate: turnover_rate
+  pe: pe
+  pe_ttm: pe_ttm
+  pb: pb
+  total_mv: total_mv
+  circ_mv: circ_mv
+  size_ratio: total_mv / (circ_mv + 1e-12)
+  value_score: pb / (pe_ttm + 1e-12)
+
+groups:
+  univ: torch.zeros(daily_close.shape[0], daily_close.shape[1], dtype=torch.long, device=daily_close.device)
+
+transform:
+  - CsZscoreTransform
+target_transform:
+  - CsZscoreTransform
+  - type: ClipTransform
+    min: -100
+    max: 100
+
+target: daily_H_vwap
+delay: 0
+start_with_alphas: 
+- ts_wmean(daily_vwap_ret;9)
+- lerp(ts_wmean(daily_vwap_ret;9),daily_vwap_ret;0.35)
+- ts_lw_mean(daily_vwap_ret;42)
+- ts_rms_diff(ts_wmean(daily_vwap_ret;9);7)
+- ts_l2_norm(daily_open;9)
+- div(ts_l2_norm(daily_open;9),lerp(ts_wmean(daily_vwap_ret;9),daily_vwap_ret;0.35))
+- ts_auto_lr_slope(ts_lw_mean(daily_vwap_ret;42);3)
+- ts_minmax_norm(daily_open;1)
+- ts_auto_lr_res(daily_ret;3)
+- ts_minmax_norm(daily_volume;5)
+- ts_return(ts_minmax_norm(daily_open;1);9)
+- rdiff(daily_volume,ts_minmax_norm(daily_open;1))
+- ts_asymmetry(daily_high;3)
+- ts_return(rdiff(daily_volume,ts_minmax_norm(daily_open;1));24)
+- ts_is_max(ts_asymmetry(daily_high;3);42)
+- ts_is_max(daily_amount;2)
+- ts_lr_bias(ts_wmean(daily_vwap_ret;9);48)
+- ts_quantile_skew(ts_lr_bias(ts_wmean(daily_vwap_ret;9);48);2)
+- ts_median_skew(rdiff(daily_volume,ts_minmax_norm(daily_open;1));1)
+- ts_return(ts_auto_lr_slope(ts_lw_mean(daily_vwap_ret;42);3);11)
+- ts_median_skew(daily_close_vol;3)
+- ts_rms_diff(lerp(ts_wmean(daily_vwap_ret;9),daily_vwap_ret;0.35);18)
+- ts_rms_diff(ts_minmax_norm(daily_volume;5);12)
+- ts_is_max(ts_auto_lr_res(daily_ret;3);6)
+- ts_bollinger_relative_count(daily_close_vol;12)
+- ts_mean_abs_diff(ts_median_skew(daily_close_vol;3);23)
+- ts_auto_lr_res(ts_is_max(ts_auto_lr_res(daily_ret;3);6);3)
+- ts_lr_bias(ts_auto_lr_res(daily_ret;3);50)
+- ts_return(ts_rms_diff(ts_minmax_norm(daily_volume;5);12);33)
+- ts_ratio(ts_mean_abs_diff(ts_median_skew(daily_close_vol;3);23);5)
+
+suggest:
+  functors:
+    - '*TsExtFunctor'
+    - '*TsDateFunctor'
+  candidates_per_round: 500
+  max_height: 4
+  max_alphas: 50
+  params:
+    csgroup:
+      type: categorical
+      kwargs:
+        choices:
+          - univ
+    weight:
+      type: float
+      kwargs:
+        low: 0
+        high: 1
+        step: 0.05
+    timestep:
+    - condition: issubclass(functor, rama.expressions.TsSlowFunctor)
+      type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    - type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    exponent:
+      type: float
+      kwargs:
+        low: 0.5
+        high: 2
+        log: true

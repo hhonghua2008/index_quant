@@ -1,0 +1,191 @@
+data:
+  eval:
+    batch_size: 10240
+    data_type: SuperDataSet
+    end_date: 20260227
+    model_path: ./run_dir/offline/atom/checkpoint/exp3_L_vwap.best.pth.tar
+    sample_list:
+    - label
+    - fea_daily_m
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20260127
+    subdataset_list:
+    - label:
+        data_path: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_label
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 18
+        - 5522
+        - 6
+        subdataset_type: PlainMetaSet
+    - fea_daily_m:
+        data_path: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_m
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 18
+        - 5522
+        - 30
+        subdataset_type: PlainMetaSet
+    valid: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_label/valid.npy
+    window: true
+  predict:
+    batch_size: 10240
+    data_type: SuperDataSet
+    end_date: 20260227
+    export_result_dir: ./run_dir/offline/atom/predictions/exp3_L_vwap/
+    model_path: ./run_dir/offline/atom/checkpoint/exp3_L_vwap.best.pth.tar
+    sample_list:
+    - label
+    - fea_daily_m
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20260127
+    subdataset_list:
+    - label:
+        data_path: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_label
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 18
+        - 5522
+        - 6
+        subdataset_type: PlainMetaSet
+    - fea_daily_m:
+        data_path: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_m
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 18
+        - 5522
+        - 30
+        subdataset_type: PlainMetaSet
+    valid: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_label/valid.npy
+    window: true
+  train:
+    batch_size: 10240
+    data_type: SuperDataSet
+    end_date: 20260227
+    sample_list:
+    - label
+    - fea_daily_m
+    sampler:
+      shuffle: true
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20260127
+    subdataset_list:
+    - label:
+        data_path: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_label
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 18
+        - 5522
+        - 6
+        subdataset_type: PlainMetaSet
+    - fea_daily_m:
+        data_path: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_m
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 18
+        - 5522
+        - 30
+        subdataset_type: PlainMetaSet
+    valid: /home/hehonghua/workspace/end2end/run_dir/offline/20260227/features/daily_label/valid.npy
+    window: true
+features:
+  all_features:
+  - fea_daily_m
+  feature_defs:
+    fea_daily_m:
+      dimension: 30
+      group:
+      - nasnet
+      - dense_feat
+      idx: 6
+      type: DenseFeat
+labels:
+  all_labels:
+  - daily_L_vwap
+  label_defs:
+    daily_L_vwap:
+      dtype: null
+      idx: 2
+      shape: 1
+      type: RegressionLabel
+main:
+  checkpoint_dir: ./run_dir/offline/atom/checkpoint
+  checkpoint_frq: 50batch
+  checkpoint_mode: dormant
+  early_stop: false
+  gpu_id: 0
+  log_level: INFO
+  logs_path: ./run_dir/offline/atom/logs/exp3_L_vwap/
+  logs_schema: ttt-line:logs
+  max_epochs: 5
+  mode: train
+  nfolder_rate: 0.1
+  output_group: default
+  output_path: ./run_dir/offline/atom/model/exp3_L_vwap/
+  runner:
+    checkpoint: StockCheckPoint
+    evaluator: StockEvaluator
+    preprocessor: StockPreProcessor
+    tracer: StockTracer
+    trainer: StockTrainer
+  save_best: true
+  save_best_metric: PearsonCorrelation
+  target_id_to_export: 0
+  tensorboard_path: ./run_dir/offline/atom/tensorboard/exp3_L_vwap
+  user_tensorboard: true
+  world_size: ENV_WORLD_SIZE
+model:
+  c_ratio: 0
+  dropout_rate: 0
+  embedding_type: CompactEmbedding
+  hidden_units:
+  - 1
+  init_method: zero
+  input:
+  - nasnet
+  input_dropout: 0
+  log_feq: 10
+  loss_func:
+    length: 1
+    type: ScaledMSELoss
+  metrics:
+    FlattenIC:
+      avg_len: 1
+    IR: {}
+    LongICPlusIC:
+      long_weight: 2
+      rescale: true
+    PearsonCorrelation:
+      long_only: true
+    PearsonCorrelationAll:
+      avg_len: 1
+  name: exp3_L_vwap
+  optimizer:
+    lr: 0.001
+    type: Adam
+  reduce_ratio: 0.8
+  seq_len: 1
+  task:
+    type: Regression
+    use_bias: false
+  type: LinearRegression
+params:
+  loss_len: 1
+  num_targets: 1
+  reshape_metric: normal
+  runner_type: normal
+  seq_len: 1
+  window: true

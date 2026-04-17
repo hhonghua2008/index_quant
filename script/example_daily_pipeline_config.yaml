@@ -1,0 +1,55 @@
+# 每日数据流程配置文件示例
+# 复制此文件到 yamls/script/daily_pipeline.yaml 并根据需要修改
+
+# ==================== 日期配置 ====================
+# end_date: 结束日期（YYYYMMDD格式），如果不指定则默认为当天
+# start_date: 开始日期（YYYYMMDD格式），如果不指定则：
+#   - usim流程: start_date = end_date - backdays
+#   - 其他流程: start_date = end_date
+# 如果指定了start_date，则：
+#   - usim流程: start_date = start_date - backdays
+#   - 其他流程: start_date = start_date
+# backdays: USIM流程需要的历史数据天数（默认365天）
+end_date: null  # 例如: 20250128，null表示使用当天
+start_date: null  # 例如: 20240101，null表示自动计算
+backdays: 365  # USIM流程的历史数据天数
+
+# ==================== 目录配置 ====================
+# 所有数据的根目录（相对路径相对于项目根目录，或使用绝对路径）
+# 配置文件会自动保存在 base_dir/yamls/YYYYMMDD/ 目录下
+base_dir: ./run_dir/offline/
+
+# ==================== 模型配置 ====================
+# ATOM预测时使用的模型路径（相对路径相对于项目根目录，或使用绝对路径）
+atom_model_path: output/checkpoint/daily_m.best.pth.tar
+
+# ==================== 流程配置文件模板 ====================
+# 各个流程的原始配置文件模板路径（相对路径相对于项目根目录，或使用绝对路径）
+config_templates:
+  usim: yamls/usim/usim.yaml
+  rama_daily_m: yamls/rama/dump_daily_m.yaml
+  rama_daily_label: yamls/rama/dump_label.yaml
+  atom_predict: yamls/atom/daily_m.yaml
+  pred_to_hold: yamls/script/pred_to_hold_topn.yaml
+
+# ==================== 执行控制 ====================
+# 要执行的步骤列表，如果为空则执行所有步骤
+# 可选值: usim, rama_daily_m, rama_daily_label, atom_predict, pred_to_hold
+steps: []  # 空列表表示执行所有步骤
+
+# ==================== 使用示例 ====================
+# 
+# 1. 使用默认配置（当天日期，所有步骤）:
+#    python script/daily_pipeline.py
+#
+# 2. 指定结束日期:
+#    python script/daily_pipeline.py --end-date 20250128
+#
+# 3. 只执行部分步骤:
+#    python script/daily_pipeline.py --steps usim rama_daily_m rama_daily_label
+#
+# 4. 使用自定义配置文件:
+#    python script/daily_pipeline.py --config custom_config.yaml
+#
+# 5. 命令行参数覆盖配置文件:
+#    python script/daily_pipeline.py --end-date 20250128 --base-dir /custom/path

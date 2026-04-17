@@ -1,0 +1,36 @@
+raw_data_path: ./run_dir/index/dailybasic_exp/raw_data
+start_date: 20130101
+end_date: 20260414
+upath: ./run_dir/index/dailybasic_exp/usim
+
+etf_mode: true
+incremental_transform: true
+
+transform_market: true
+transform_finance: false
+
+index: {}
+
+volatility:
+  windows: [20, 60]
+  sources: [close, vwap]
+
+transformer:
+  fields:
+    open: open
+    high: high
+    low: low
+    close: close
+    close_prev: pre_close
+    change: change
+    pct_chg: pct_chg
+    vol: vol
+    amount: amount
+    adj_factor: adj_factor
+    turnover_rate: turnover_rate
+    pe: pe
+    pe_ttm: pe_ttm
+    pb: pb
+    total_mv: total_mv
+    circ_mv: float_mv
+  finance_fields: {}

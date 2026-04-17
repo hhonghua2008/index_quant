@@ -1,0 +1,78 @@
+# 华泰 pipeline 配置文件
+# 用法: python pipeline/pipeline.py --config resource/huatai/yamls/pipeline.yaml
+# 整个流程除代码和自产数据外，只依赖 resource/huatai 的配置和模型
+
+run_env: linux
+
+# ==================== 日期配置 ====================
+#end_date: 20260227
+start_date: 20260101
+backdays: 365
+
+# ==================== 目录配置 ====================
+base_dir: ./run_dir/huatai/
+# 各模块 dir 可写在各自 section 中，未配置则默认用 base_dir/date/module_name
+resource_dir: resource/huatai
+
+# ==================== 模块配置 ====================
+downloader:
+  template: downloader.yaml
+  # dir: ./run_dir/offline/raw_data
+
+usim:
+  template: usim.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/usim
+
+rama:
+  # dir: ./run_dir/offline/YYYYMMDD/rama
+  label:
+    template: dump_label.yaml
+  features:
+    - name: daily_m
+      template: dump_daily_m.yaml
+      output_dir: features/daily_m
+    - name: daily_m_finance
+      template: dump_daily_m_finance.yaml
+      output_dir: features/daily_m_finance
+
+atom:
+  # dir: ./run_dir/offline/YYYYMMDD/atom
+  models:
+    - name: daily_m
+      template: atom_daily_m.yaml
+      model_path: daily_m.best.pth.tar
+      output_dir: predictions/pred_daily_m
+      csv_name: daily_m.csv
+      feature_name: fea_daily_m
+      feature_dir: features/daily_m
+    - name: daily_m_finance
+      template: atom_daily_m_finance.yaml
+      model_path: daily_m_finance.best.pth.tar
+      output_dir: predictions/pred_daily_m_finance
+      csv_name: daily_m_finance.csv
+      feature_name: fea_daily_m_finance
+      feature_dir: features/daily_m_finance
+
+holds:
+  template: holds.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/holds
+  strategy: TopkDropoutStrategy
+  pred_signals:
+    - file: predictions/daily_m.csv
+      weight: 1.0
+    - file: predictions/daily_m_finance.csv
+      weight: 0
+  topk: 20
+  n_drop: 5
+  weight_method: equal
+
+backtest:
+  template: backtest.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/holds
+trader:
+  template: trader.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/trader
+
+# service 已从 pipeline 拆出，在 Windows 本地独立运行
+steps: [downloader, usim, rama, atom, holds, backtest, trader]
+#steps: [holds, backtest, trader]

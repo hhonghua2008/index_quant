@@ -1,0 +1,43 @@
+data:
+  utype: CnDailyUniv
+  upath: /Users/hehonghua/workshop/end2end/run_dir/offline/usim
+  start_date: 20110101
+  end_date: 20250109
+  backdays: 150
+  valid: CYB
+  base_data:
+    vwap_ret_2d: return/vwap_ret_2d.npy
+    vwap_ret_5d: return/vwap_ret_5d.npy
+    vwap_ret_21d: return/vwap_ret_21d.npy
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+
+features:
+  daily_H: vwap_ret_2d
+  daily_M: vwap_ret_5d - vwap_ret_2d
+  daily_L: vwap_ret_21d - vwap_ret_5d
+
+groups: {}
+expressions:
+- daily_H
+- daily_M
+- daily_L
+
+delay: 0
+path: ./run_dir/offline/features/cyb_label/label.npy
+transform:
+- CsZscoreTransform
+- type: ClipTransform
+  min: -100
+  max: 100
+fast: false
+tradedays_path: null
+periods: []
+

@@ -1,0 +1,92 @@
+data:
+  utype: CnDailyUniv
+  upath: /Users/hehonghua/workshop/backup_for_e2e/run_dir/offline/usim/
+  start_date: 20150101
+  end_date: 20151231
+  backdays: 121
+  valid: ALLEF
+  base_data:
+    daily_H: return/vwap_ret_2d.npy
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_tvr: BaseData/tvr.npy
+    daily_volume: BaseData/volume.npy
+    daily_ret: BaseData/close_ret.npy
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/offline/rama/daily_h.db
+    timeout: 100
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_tvr: daily_tvr
+  daily_volume: daily_volume
+  daily_ret: daily_ret
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+
+groups:
+  sector: torch.where(sector < 0, sector.new_tensor(0), sector + 1)
+  industry: torch.where(industry< 0, industry.new_tensor(0), industry + 1)
+transform:
+- CsZscoreTransform
+target_transform:
+- CsZscoreTransform
+- type: ClipTransform
+  min: -100
+  max: 100
+target: daily_H
+delay: 0
+suggest:
+  functors:
+    #  - '*CsFunctor'
+    #- '*TsFunctor'
+  candidates_per_round: 200
+  max_height: 3
+  max_alphas: 20
+  params:
+    csgroup:
+      type: categorical
+      kwargs:
+        choices:
+        - sector
+        - industry
+    weight:
+      type: float
+      kwargs:
+        low: 0
+        high: 1
+        step: 0.05
+    timestep:
+    - condition: issubclass(functor, rama.expressions.TsSlowFunctor)
+      type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    - type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    exponent:
+      type: float
+      kwargs:
+        low: 0.5
+        high: 2
+        log: true

@@ -1,0 +1,102 @@
+# 每日数据流程配置文件 - Linux
+
+# ==================== 运行环境配置 ====================
+run_env: linux
+
+# ==================== 日期配置 ====================
+# end_date: 结束日期（YYYYMMDD格式），如果不指定则默认为当天
+# start_date: 开始日期（YYYYMMDD格式），如果不指定则：
+#   - usim流程: start_date = end_date - backdays
+#   - 其他流程: start_date = end_date
+# 如果指定了start_date，则：
+#   - usim流程: start_date = start_date - backdays
+#   - 其他流程: start_date = start_date
+# backdays: USIM流程需要的历史数据天数（默认365天）
+#end_date: 20260213  # 例如: 20250128，null表示使用当天
+#start_date: 20260101 # 例如: 20240101，null表示自动计算
+backdays: 365  # USIM流程的历史数据天数
+
+# ==================== 目录配置 ====================
+# 所有数据的根目录（相对路径相对于项目根目录，或使用绝对路径）
+# 配置文件会自动保存在 base_dir/yamls/YYYYMMDD/ 目录下
+# 各模块数据目录，未配置则默认用 base_dir 下的子目录
+base_dir: ./run_dir/offline/
+# raw_data_dir: ./run_dir/offline/raw_data
+# usim_dir: ./run_dir/offline/YYYYMMDD/usim
+# rama_dir: ./run_dir/offline/YYYYMMDD/rama
+
+# ==================== 模块配置 ====================
+# 各模块 dir 可写在各自 section 中
+
+downloader:
+  template: yamls/downloader/downloader.yaml
+  # dir: ./run_dir/offline/raw_data
+
+usim:
+  template: yamls/usim/usim.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/usim
+
+rama:
+  # dir: ./run_dir/offline/YYYYMMDD/rama
+  label:
+    template: yamls/rama/dump_label.yaml
+  
+  # 特征提取配置列表：支持多个rama配置dump多份feature
+  features:
+    - name: daily_m
+      template: yamls/rama/dump_daily_m.yaml
+      output_dir: features/daily_m
+    - name: daily_m_finance
+      template: yamls/rama/dump_daily_m_finance.yaml
+      output_dir: features/daily_m_finance
+
+atom:
+  # dir: ./run_dir/offline/YYYYMMDD/atom
+  # 预测配置列表：支持多个atom配置predict多个csv文件
+  models:
+    - name: daily_m
+      template: yamls/atom/daily_m.yaml
+      model_path: ./models/daily_m.best.pth.tar
+      output_dir: predictions/pred_daily_m
+      csv_name: daily_m.csv
+      feature_name: fea_daily_m  # atom配置中使用的feature名称
+      feature_dir: features/daily_m  # 对应的rama feature输出目录
+    - name: daily_m_finance
+      template: yamls/atom/daily_m_finance.yaml
+      model_path: ./models/daily_m_finance.best.pth.tar
+      output_dir: predictions/pred_daily_m_finance
+      csv_name: daily_m_finance.csv
+      feature_name: fea_daily_m_finance  # atom配置中使用的feature名称
+      feature_dir: features/daily_m_finance  # 对应的rama feature输出目录
+
+# holds 模块配置（hold 生成，不依赖 qlib）
+holds:
+  template: yamls/holds/holds.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/holds
+  strategy: TopkDropoutStrategy  # TopkStrategy | TopkDropoutStrategy
+  pred_signals:
+    - file: predictions/pred_daily_m/daily_m.csv
+      weight: 1.0
+    - file: predictions/pred_daily_m_finance/daily_m_finance.csv
+      weight: 1.0
+  topk: 20
+  n_drop: 5
+  weight_method: equal
+
+# backtest 模块配置（qlib 回测）
+backtest:
+  template: yamls/backtest/backtest.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/holds
+
+trader:
+  template: yamls/trader/trader.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/trader
+
+service:
+  template: yamls/service/service.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/service
+  broker: futu
+# ==================== 执行控制 ====================
+# 要执行的步骤列表，如果为空则执行所有步骤
+# 可选值: downloader, usim, rama, atom, holds, backtest, trader, service
+steps: []  # 空列表表示执行所有步骤

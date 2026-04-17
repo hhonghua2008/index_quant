@@ -1,0 +1,18 @@
+# 指数窄宇宙 Hold：pred 截面策略
+# - TopkLongOnlyStrategy: 前 topk 等权做多（权重和 1）
+# - TopkLongShortStrategy: 前 topk 等权做多（和 +1）+ pred 最低 tailk 等权做空（和 -1），tailk 默认等于 topk
+# pred: <date_dir>/atom/predictions/atom_index.csv（与 experiment_id 一致）
+# 用法: holds/run.py --config ...（由 index_run staging 合并 develop.yaml 后写入）
+
+base_dir: ./run_dir/index
+hold_output_dir: ./run_dir/index/holds
+hold_output: hold_top.csv
+
+strategy: TopkLongOnlyStrategy
+#strategy: TopkLongShortStrategy
+topk: 5
+#tailk: 3   # 仅 TopkLongShortStrategy；省略时与 topk 相同
+
+pred_path: ./run_dir/index/atom/predictions/atom_index.csv
+
+signal_smooth_n: 5

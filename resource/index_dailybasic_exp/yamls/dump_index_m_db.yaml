@@ -1,0 +1,59 @@
+data:
+  utype: DailyUniv
+  upath: ./run_dir/index/dailybasic_exp/usim
+  start_date: 20130101
+  end_date: 20260414
+  backdays: 60
+  valid: ALLEF
+  get_data: {}
+  base_data:
+    daily_close: BaseData/close.npy
+    daily_open: BaseData/open.npy
+    daily_high: BaseData/high.npy
+    daily_low: BaseData/low.npy
+    daily_volume: BaseData/vol.npy
+    daily_amount: BaseData/amount.npy
+    daily_ret: BaseData/close_ret.npy
+    daily_vwap_ret: BaseData/vwap_ret.npy
+    daily_close_vol: BaseData/close_volatility.npy
+    turnover_rate: BaseData/turnover_rate.npy
+    pe: BaseData/pe.npy
+    pe_ttm: BaseData/pe_ttm.npy
+    pb: BaseData/pb.npy
+    total_mv: BaseData/total_mv.npy
+    circ_mv: BaseData/circ_mv.npy
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./run_dir/index/dailybasic_exp/rama/index_m_dailybasic.db
+    timeout: 100
+
+features:
+  daily_close: daily_close
+  daily_open: daily_open
+  daily_high: daily_high
+  daily_low: daily_low
+  daily_volume: daily_volume
+  daily_amount: daily_amount
+  daily_ret: daily_ret
+  daily_vwap_ret: daily_vwap_ret
+  daily_close_vol: daily_close_vol
+  daily_hl: (daily_high - daily_low) / 2
+  daily_mid: (daily_high - daily_low) / (daily_high + daily_low)
+  turnover_rate: turnover_rate
+  pe: pe
+  pe_ttm: pe_ttm
+  pb: pb
+  total_mv: total_mv
+  circ_mv: circ_mv
+  size_ratio: total_mv / (circ_mv + 1e-12)
+  value_score: pb / (pe_ttm + 1e-12)
+
+groups: {}
+max_alphas: 50
+transform:
+  - CsZscoreTransform
+delay: 0
+path: ./run_dir/index/dailybasic_exp/features/index_m/features.npy
+data_type: feature

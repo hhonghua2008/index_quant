@@ -1,0 +1,84 @@
+# 每日数据流程配置文件 - Linux（示例）
+
+# ==================== 运行环境配置 ====================
+run_env: linux
+
+# ==================== 日期配置 ====================
+end_date: 20260212  # 例如: 20250128，null表示使用当天
+#start_date: 20260101 # 例如: 20240101，null表示自动计算
+backdays: 365  # USIM流程的历史数据天数
+
+# ==================== 目录配置 ====================
+base_dir: ./run_dir/offline/
+
+# ==================== 模块配置 ====================
+usim:
+  template: yamls/usim/usim.yaml
+
+rama:
+  label:
+    template: yamls/rama/dump_label.yaml
+  features:
+    - name: daily_m
+      template: yamls/rama/dump_daily_m.yaml
+      output_dir: features/daily_m
+    - name: daily_m_finance
+      template: yamls/rama/dump_daily_m_finance.yaml
+      output_dir: features/daily_m_finance
+    - name: daily_l
+      template: yamls/rama/dump_daily_l.yaml
+      output_dir: features/daily_l
+
+
+atom:
+  models:
+    - name: daily_m
+      template: yamls/atom/daily_m.yaml
+      model_path: ./models/daily_m.best.pth.tar
+      output_dir: predictions/pred_daily_m
+      csv_name: daily_m.csv
+      feature_name: fea_daily_m
+      feature_dir: features/daily_m
+    - name: daily_m_finance
+      template: yamls/atom/daily_m_finance.yaml
+      model_path: ./models/daily_m_finance.best.pth.tar
+      output_dir: predictions/pred_daily_m_finance
+      csv_name: daily_m_finance.csv
+      feature_name: fea_daily_m_finance
+      feature_dir: features/daily_m_finance
+    - name: daily_l
+      template: yamls/atom/daily_l.yaml
+      model_path: ./models/daily_l.best.pth.tar
+      output_dir: predictions/pred_daily_l
+      csv_name: daily_l.csv
+      feature_name: fea_daily_l
+      feature_dir: features/daily_m_finance
+
+holds:
+  template: yamls/holds/holds.yaml
+  strategy: TopkStrategy # TopkStrategy | TopkDropoutStrategy
+  pred_signals:
+    - file: predictions/pred_daily_m/daily_m.csv
+      weight: 0
+    - file: predictions/pred_daily_m_finance/daily_m_finance.csv
+      weight: 0
+    - file: predictions/atom_daily_l.csv
+      weight: 1.0
+
+  topk: 20
+  n_drop: 5
+  weight_method: equal
+
+backtest:
+  template: yamls/backtest/backtest.yaml
+
+trader:
+  template: yamls/trader/trader.yaml
+
+service:
+  template: yamls/service/service.yaml
+  broker: futu
+
+# ==================== 执行控制 ====================
+# 可选值: usim, rama, atom, holds, backtest, trader, service
+steps: [holds, backtest, trader]  # 示例：仅执行 holds/backtest/trader

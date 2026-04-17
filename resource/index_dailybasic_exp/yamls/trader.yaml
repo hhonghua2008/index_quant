@@ -1,0 +1,15 @@
+upath: ''
+hold_path: ''
+start_date: null
+end_date: null
+init_cash: 1000000
+trade_fee: 0.0001
+sell_tax: 0.0001
+buy_price: open
+sell_price: open
+index_mode: true
+position_ratio: 0.9
+split_date: [20250630, 20251231]
+index_benchmark_method: official_close
+index_benchmarks: ["000300.SH", "000905.SH", "399006.SZ"]
+index_benchmark_ts_map: { HS300: "000300.SH", ZZ500: "000905.SH" , cyb: "399006"}

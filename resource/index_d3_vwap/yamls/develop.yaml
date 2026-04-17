@@ -1,0 +1,99 @@
+# 指数官方日线总控（窄宇宙：只配置指数 ts_code，非场内 ETF）
+# 用法: python pipeline/index_run.py
+#       python pipeline/index_run.py -c resource/index/yamls/develop.yaml
+#
+# 日期语义（同 develop.md）:
+#   train_*     : Atom 训练窗；Rama dump 起点
+#   eval_*      : Atom eval 窗
+#   predict_*   : Atom predict、Holds、Backtest、Trader；子目录名 = predict_end_date
+#   backdays    : USIM/Downloader 起点 = train_start 前推
+#
+# 数据目录: <base_dir>/<predict_end_date>/{raw_data,usim,features,rama,atom,holds,...}
+
+train_start_date: 20130101
+train_end_date: 20241231
+eval_start_date: 20250101
+eval_end_date: 20251231
+predict_start_date: 20250101
+predict_end_date: 20260414
+
+backdays: 365
+
+base_dir: ./run_dir/index_d3_vwap
+resource_dir: resource/index_d3_vwap
+
+downloader:
+  template: downloader.yaml
+
+usim:
+  template: usim.yaml
+
+rama:
+  label:
+    template: dump_index_label.yaml
+    output_dir: features/index_label
+  # label 共用一套；特征分 D3 / H 两套独立 mine + dump
+  features:
+    - name: index_d3
+      mine_template: rama_index_d3.yaml
+      dump_template: dump_index_d3_db.yaml
+      output_dir: features/index_d3
+      db_name: index_d3.db
+    - name: index_h
+      mine_template: rama_index_h.yaml
+      dump_template: dump_index_h_db.yaml
+      output_dir: features/index_h
+      db_name: index_h.db
+
+atom:
+  train_runner: Simple
+  predict_runner: Simple
+  cluster: Local
+  # 多模型场景下，建议由各 model 自己配置 experiment_id
+  models:
+    # target: daily_D3_vwap (idx=3)
+    - name: atom_index_d3
+      template: atom_index_d3.yaml
+      output_dir: predictions/pred_index_d3
+      csv_name: atom_index_d3.csv
+      feature_name: fea_index
+      feature_dir: features/index_d3
+      experiment_id: atom_index_d3
+    # target: daily_H_vwap (idx=0)
+    - name: atom_index_h
+      template: atom_index_h.yaml
+      output_dir: predictions/pred_index_h
+      csv_name: atom_index_h.csv
+      feature_name: fea_index
+      feature_dir: features/index_h
+      experiment_id: atom_index_h
+
+patch_atom:
+  script: scripts/patch_atom_shapes.py
+
+holds:
+  template: holds.yaml
+  pred_signals:
+    - file: predictions/atom_index_d3.csv
+      weight: 1.0
+    - file: predictions/atom_index_h.csv
+      weight: 1.0
+
+backtest:
+  template: backtest.yaml
+
+trader:
+  template: trader.yaml
+
+steps:
+  - downloader
+  - usim
+  #  - rama_mine
+  - rama_label
+  - rama_dump
+  - patch_atom
+  - atom_train
+  - atom_predict
+  - holds
+    #  - backtest
+  - trader

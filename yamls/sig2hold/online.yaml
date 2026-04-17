@@ -1,0 +1,36 @@
+start_date: 20240101
+end_date: 20241231
+capital: 1000000
+constraints:
+  hold_range:
+  - 0.0
+  - 0.2
+  total_hold:
+  - 0
+  - 0.9
+exposure_defs:
+  hold_range:
+    type: HoldRangeFormula
+  hold_risk:
+    type: HoldRiskFormula
+  total_hold:
+    abs: false
+    type: TotalHoldFormula
+formulation:
+  hold_risk: 0.04140023307808759
+metric: RET
+pearson:
+  commission_fee: 0.0005
+  pearson_path: pearson
+  univ_path: ./run_dir/20250109/usim
+  volatility: TRISK
+result_to: ./stock_data/holds//mix_v1_94
+signal:
+- ./stock_data/holds//train/daily_H/signal.csv
+- ./stock_data/holds//train/daily_M/signal.csv
+- ./stock_data/holds//train/daily_L/signal.csv
+signal_weight:
+- 0.06
+- 0.53
+- 0.03
+transaction_cost: 0.0586615161927265

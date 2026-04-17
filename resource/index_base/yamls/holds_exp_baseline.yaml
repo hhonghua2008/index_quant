@@ -1,0 +1,14 @@
+# index_base 实验配置：baseline
+base_dir: ./run_dir/index/base_exp_baseline
+hold_output_dir: ./run_dir/index/base_exp_baseline/holds
+hold_output: hold_top.csv
+
+strategy: TopkDropoutStrategy
+topk: 3
+n_drop: 2
+pred_path: null
+signal_smooth_n: 4
+
+# 可选：按分数分配权重
+weight_method: equal
+

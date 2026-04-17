@@ -1,0 +1,33 @@
+# 交易执行服务配置（独立配置，不依赖 pipeline）
+# broker: futu（富途）| huatai（华泰 QMT）
+# 流程：hold_top -> 目标仓位 -> 集合竞价先卖后买 -> 开盘后市价补单
+
+broker: "huatai"
+
+# ==================== 公共配置 ====================
+common:
+  log_level: "INFO"
+
+# ==================== 富途配置（broker=futu）====================
+futu:
+  host: "127.0.0.1"
+  port: 11111
+  market: "CN"
+  trd_env: "SIMULATE"
+  unlock_password: null
+  hold_top_path: null  # 必填：hold_top.csv 的完整路径
+  position_ratio: 1.0
+  min_trade_amount: 2000
+
+# ==================== 华泰 QMT 配置（broker=huatai）====================
+# 华泰仅支持 Windows
+# date 从 sync_hold_dir/hold_top.csv 最后一行读取
+# 若 hold_dir/date/hold_top.csv 不存在或与 sync 不一致，则复制
+huatai:
+  path: "C:\qmt\userdata_mini"
+  session_id: 123456
+  account_id: "666652505477"
+  sync_hold_dir: "C:/Users/ann10/data_from_sync/holds_data"  # 云端同步目录，含 hold_top.csv
+  hold_dir: "C:/Users/ann10/data/holds"  # 本地 hold 目录，复制后为 hold_dir/date/hold_top.csv
+  position_ratio: 1.0
+  min_trade_amount: 2000

@@ -1,0 +1,109 @@
+# 每日数据流程配置文件 - Windows（支持华泰 QMT service/huatai_trader）
+
+# ==================== 运行环境配置 ====================
+run_env: windows
+
+# ==================== 日期配置 ====================
+# end_date: 结束日期（YYYYMMDD格式），如果不指定则默认为当天
+# start_date: 开始日期（YYYYMMDD格式），如果不指定则：
+#   - usim流程: start_date = end_date - backdays
+#   - 其他流程: start_date = end_date
+# 如果指定了start_date，则：
+#   - usim流程: start_date = start_date - backdays
+#   - 其他流程: start_date = start_date
+# backdays: USIM流程需要的历史数据天数（默认365天）
+end_date: 20260212  # 例如: 20250128，null表示使用当天
+#start_date: 20260101 # 例如: 20240101，null表示自动计算
+backdays: 365  # USIM流程的历史数据天数
+
+# ==================== 目录配置 ====================
+# 所有数据的根目录（相对路径相对于项目根目录，或使用绝对路径）
+# 配置文件会自动保存在 base_dir/yamls/YYYYMMDD/ 目录下
+# 各模块数据目录，未配置则默认用 base_dir 下的子目录
+# resource_dir: 资源目录，model_path 简单文件名会解析为 resource_dir/models/xxx
+base_dir: ./run_dir/offline/
+resource_dir: resource/huatai
+# raw_data_dir: ./run_dir/offline/raw_data   # downloader 输出
+# usim_dir: ./run_dir/offline/20260212/usim  # usim 输出
+# rama_dir: ./run_dir/offline/20260212/rama   # rama 输出
+
+# ==================== 模块配置 ====================
+# 各模块 dir 可写在各自 section 中，未配置则默认用 base_dir 下的子目录
+
+# Downloader 模块配置
+downloader:
+  template: yamls/downloader/downloader.yaml
+  # dir: ./run_dir/offline/raw_data
+
+# USIM 模块配置
+usim:
+  template: yamls/usim/usim.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/usim
+
+# RAMA 模块配置
+rama:
+  # dir: ./run_dir/offline/YYYYMMDD/rama
+  label:
+    template: yamls/rama/dump_label.yaml
+  
+  # 特征提取配置列表：支持多个rama配置dump多份feature
+  features:
+    - name: daily_m
+      template: yamls/rama/dump_daily_m.yaml
+      output_dir: features/daily_m
+    - name: daily_m_finance
+      template: yamls/rama/dump_daily_m_finance.yaml
+      output_dir: features/daily_m_finance
+
+# ATOM 模块配置
+atom:
+  # dir: ./run_dir/offline/YYYYMMDD/atom
+  # 预测配置列表：支持多个atom配置predict多个csv文件
+  models:
+    - name: daily_m
+      template: yamls/atom/daily_m.yaml
+      model_path: ./models/daily_m.best.pth.tar
+      output_dir: predictions/pred_daily_m
+      csv_name: daily_m.csv
+      feature_name: fea_daily_m  # atom配置中使用的feature名称
+      feature_dir: features/daily_m  # 对应的rama feature输出目录
+    - name: daily_m_finance
+      template: yamls/atom/daily_m_finance.yaml
+      model_path: ./models/daily_m_finance.best.pth.tar
+      output_dir: predictions/pred_daily_m_finance
+      csv_name: daily_m_finance.csv
+      feature_name: fea_daily_m_finance  # atom配置中使用的feature名称
+      feature_dir: features/daily_m_finance  # 对应的rama feature输出目录
+
+# holds 模块配置
+holds:
+  # dir: ./run_dir/offline/YYYYMMDD/holds
+  template: yamls/holds/holds.yaml
+  strategy: TopkDropoutStrategy  # TopkStrategy | TopkDropoutStrategy
+  pred_signals:
+    - file: predictions/pred_daily_m/daily_m.csv
+      weight: 1.0
+    - file: predictions/pred_daily_m_finance/daily_m_finance.csv
+      weight: 1.0
+  topk: 20
+  n_drop: 5
+  weight_method: equal
+
+# backtest 模块配置
+backtest:
+  # dir: ./run_dir/offline/YYYYMMDD/holds
+  template: yamls/backtest/backtest.yaml
+
+trader:
+  template: yamls/trader/trader.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/trader
+
+service:
+  template: yamls/service/service.yaml
+  # dir: ./run_dir/offline/YYYYMMDD/service
+  broker: huatai
+
+# ==================== 执行控制 ====================
+# 要执行的步骤列表，如果为空则执行所有步骤
+# 可选值: downloader, usim, rama, atom, holds, backtest, trader, service
+steps: [downloader, usim, rama, atom, holds, backtest, trader]  # Windows 可包含 service（华泰 QMT）

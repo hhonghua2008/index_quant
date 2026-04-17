@@ -1,0 +1,9 @@
+rama_feature_config: ./yamls/rama/dump_daily_h_new.yaml
+label_feature_config: ./yamls/rama/dump_label.yaml
+atom_base_config: ./yamls/atom/cyb_h_test.yaml
+atom_config: ./yamls/atom/daily_h_new.yaml
+train_start_date: 20150801
+train_end_date: 20161231
+eval_start_date: 20170101
+eval_end_date: 20171231
+model: linear  # or xgboost

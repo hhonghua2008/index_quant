@@ -1,0 +1,77 @@
+#start_date: 20211110
+#end_date: 20220630
+#start_date: 20221201
+#end_date: 20221230
+capital: &capital 1000000
+signal:
+  - ./output/predictions/h_pred_signal.csv
+  - ./output/predictions/m_pred_signal.csv
+signal_weight:
+  - 1.0
+  - 1.0
+pearson:
+  pearson_path: pearson
+  univ_path: &univ_path stock_data/usim
+  volatility: TRISK
+  commission_fee: 0.0005
+exposure_defs:
+  hold_risk:
+    type: HoldRiskFormula
+  #  volatility:
+  #    risk_type: SRISK
+  #    type: VolatilityFormula
+    #  barra_risk_all:
+    #    hedge: ZZ500
+    #    industry: zxsector
+    #    type: BarraFormula
+    #  barra_risk_spec:
+    #    hedge: ZZ500
+    #    barra_factor: [SIZE, MOMENTUM]
+    #    industry: zxsector
+    #    type: BarraFormula
+    #  barra_risk_ind:
+    #    hedge: ZZ500
+    #    barra_factors: [IND]
+    #    industry: zxsector
+    #    output_array: true
+    #    type: BarraFormula
+    #  expotional_slippage:
+    #    capital: *capital
+    #    power_tvr: 2.0
+    #    risk_type: TRISK
+    #    ignore_rebuild: true
+    #    type: SlippageFormula
+    #  linear_slippage:
+    #    capital: *capital
+    #    output_array: true
+    #    ignore_rebuild: true
+    #    type: SlippageFormula
+    #  linear_hold:
+    #    capital: *capital
+    #    bound: 0.057
+    #    output_array: true
+    #    data: BaseData/tvr.npy
+    #    type: HoldCostFormula
+  total_hold:
+    abs: false
+    type: TotalHoldFormula
+  hold_range:
+    type: HoldRangeFormula
+    transaction_cost: 0.017
+transaction_cost: 0.0
+formulation:
+  #  barra_risk_all: 0.00553
+  #expotional_slippage: 5.73
+  #  volatility: 1306
+  hold_risk: 0.0058
+constraints:
+  #barra_risk_spec: [null, 0.1]
+  #barra_risk_ind: [null, 0.1]
+  #linear_slippage: [null, 0.05]
+  #  linear_hold: [null, 0.057]
+  total_hold: [0, 0.9]
+  hold_range: [0.0, 0.2]
+  #metric: DIV(ADD(RET, SHARPE), TVR)
+metric: RET
+result_to: stock_data/position/
+

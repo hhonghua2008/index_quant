@@ -1,0 +1,40 @@
+# Hold 生成 + 回测 配置
+# 流程: holds 生成 hold_top.csv -> backtest 跑 PnL
+# 用法: python holds/run.py --config ./yamls/holds/holds.yaml
+
+# ==================== 路径配置 ====================
+base_dir: ./run_dir/offline
+date: 20260212
+hold_output_dir: null  # 默认 base_dir/date/holds
+hold_output: hold_top.csv
+
+# ==================== Hold 策略配置 ====================
+strategy: TopkStrategy  # TopkStrategy | TopkLongOnlyStrategy | TopkLongShortStrategy（topk 多 +tailk 空）| TopkDropoutStrategy
+topk: 20
+# TopkLongOnlyStrategy 示例: strategy: TopkLongOnlyStrategy 且 topk: 3（或 strategy_kwargs.topk: 3）
+# TopkLongShortStrategy 示例: strategy: TopkLongShortStrategy, topk: 3, tailk: 3（tailk 可省略）
+n_drop: 5  # TopkDropoutStrategy 时有效
+weight_method: equal
+
+vol_scaling:
+  enabled: false
+  window: 60
+  source: close
+  floor: 0.0001
+
+# 可选：对加权 signal 做 rolling 平滑，signal_smooth_n: 5 表示 signal.rolling(5).mean()
+signal_smooth_n: 4
+
+# 指数候选池（include/exclude 模式，需 usim_path 用于数据型指数）
+# 数据型：HS300, ZZ500, ZZ1000 等（从 usim 加载 weight.npy）
+# 规则型：CYB 创业板, KCB 科创板, BJ 北交所, SSE 上交所, SZE 深交所（按代码判断）
+index_pool:
+  mode: include
+  indices: [ZZ500]
+
+# pred 路径（单文件或 pred_signals 多文件加权）
+#pred_path: null  # 默认 base_dir/date/predictions/pred_daily_m/daily_m.csv
+#pred_signals:
+#  - file: predictions/pred_daily_m/daily_m.csv
+#    weight: 1.0
+

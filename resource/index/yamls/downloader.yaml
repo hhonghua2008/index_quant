@@ -1,0 +1,36 @@
+# 指数官方日线专用下载：写入独立 raw_data，勿与全市场日线混用
+# 用法: python downloader/run.py -c resource/index/yamls/downloader.yaml
+# 或: python pipeline/index_run.py downloader
+
+raw_data_path: ./run_dir/index/raw_data
+start_date: 20200101
+end_date: 20251231
+incremental: true
+
+download_market: false
+download_etf_market: false
+# 与「只跟指数、不跟具体 ETF 代码」一致：Tushare index_daily，ts_code 为指数代码
+download_index_market: true
+index_ts_codes:
+  - 000016.SH   # 上证50
+  - 000300.SH   # 沪深300
+  - 000905.SH   # 中证500
+  - 000015.SH   # 上证红利
+  - 399330.SZ   # 深证100
+  - 399006.SZ   # 创业板指
+  - 931643.CSI  # 科创创业50
+  - 000510.SH   # 中证A500
+  - 000852.SH   # 中证1000
+  - 000922.SH   # 中证红利
+  - 000906.SH   # 中证800
+  - 000688.SH   # 科创50
+  - 000685.SH   # 上证科创板综合指数
+
+download_daily_basic: false
+download_finance: false
+download_industry: false
+download_index: false
+download_st_info: false
+
+downloader:
+  index: {}

@@ -1,0 +1,10 @@
+base_dir: ./run_dir/index/dailybasic_exp
+hold_output_dir: ./run_dir/index/dailybasic_exp/holds
+hold_output: hold_top.csv
+
+strategy: TopkDropoutStrategy
+topk: 3
+n_drop: 2
+pred_path: null
+signal_smooth_n: 4
+weight_method: equal

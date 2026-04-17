@@ -1,0 +1,195 @@
+# Atom 线性回归：指数官方日线多标的 × 截面；patch_atom_shapes.py 写入 shape
+# train/predict 由 pipeline/index_run.py 调度
+
+data:
+  predict:
+    upath: ./run_dir/index/usim/
+    batch_size: 4096
+    data_type: SuperDataSet
+    drop_if_all: false
+    is_cs: false
+    export_result_dir: ./run_dir/index/atom/predictions/pred_index/
+    export_result_per_batch: 100000000000
+    model_path: ./run_dir/index/atom/model/daily_index.best.pth.tar
+    sample_list: &id_index_samp
+    - label
+    - fea_index
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20250101
+    end_date: 20251231
+    stock_first: false
+    subdataset_list: &id_index_sub
+    - label:
+        data_path: ./run_dir/index/features/index_label
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 999001
+        - 999002
+        - 999004
+        subdataset_type: PlainMetaSet
+        username: index_only
+    - fea_index:
+        data_path: ./run_dir/index/features/index_m
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 999001
+        - 999002
+        - 999003
+        subdataset_type: PlainMetaSet
+        username: index_only
+    username: index_only
+    valid: ./run_dir/index/features/index_label/valid.npy
+    window: true
+
+  eval:
+    batch_size: 4096
+    data_type: SuperDataSet
+    drop_if_all: false
+    is_cs: false
+    model_path: ./run_dir/index/atom/checkpoint/daily_index.best.pth.tar
+    sample_list: *id_index_samp
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20250101
+    end_date: 20251231
+    stock_first: false
+    subdataset_list: *id_index_sub
+    username: index_only
+    valid: ./run_dir/index/features/index_label/valid.npy
+    window: true
+
+  train:
+    batch_size: 4096
+    data_type: SuperDataSet
+    drop_if_all: false
+    is_cs: false
+    sample_list: *id_index_samp
+    sampler:
+      shuffle: true
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20230101
+    end_date: 20241231
+    stock_first: false
+    subdataset_list: *id_index_sub
+    username: index_only
+    valid: ./run_dir/index/features/index_label/valid.npy
+    window: true
+
+features:
+  all_features:
+  - fea_index
+  feature_defs:
+    fea_index:
+      dimension: 30
+      group:
+      - nasnet
+      - dense_feat
+      idx: 11
+      type: DenseFeat
+
+# label.npy 与 dump_index_label 一致（11 列）；0=H, 1=M, 2=L, …
+labels:
+  all_labels:
+  - daily_M_vwap
+  label_defs:
+    daily_M_vwap:
+      dtype: null
+      idx: 1
+      shape: 1
+      type: RegressionLabel
+
+main:
+  checkpoint_dir: ./run_dir/index/atom/checkpoint
+  checkpoint_frq: 100batch
+  checkpoint_mode: dormant
+  early_stop: false
+  gpu_id: 0
+  log_level: INFO
+  logs_path: ./run_dir/index/atom/logs/
+  logs_schema: ttt-line:logs
+  max_epochs: 20
+  mode: train
+  nfolder_rate: 0.1
+  output_group: default
+  output_path: ./run_dir/index/atom/model/
+  runner:
+    checkpoint: StockCheckPoint
+    evaluator: StockEvaluator
+    preprocessor: StockPreProcessor
+    tracer: StockTracer
+    trainer: StockTrainer
+  save_best: true
+  save_best_metric: PearsonCorrelation
+  target_id_to_export: 0
+  tensorboard_path: ./run_dir/index/atom/tensorboard
+  user_tensorboard: false
+  world_size: ENV_WORLD_SIZE
+
+model:
+  c_ratio: 0
+  dropout_rate: 0
+  embedding_type: CompactEmbedding
+  hidden_units:
+  - 1
+  input:
+  - nasnet
+  input_dropout: 0
+  log_feq: 10
+  init_method: zero
+  loss_func:
+    type: WeightedMSELoss
+    length: 1
+    pos_weight: 1.0
+    pos_weight_type: continuous
+    quantile_threshold: 0.1
+  metrics:
+    IR: {}
+    PearsonCorrelation:
+      long_only: false
+    PearsonCorrelationAll:
+      avg_len: 1
+    FlattenIC:
+      avg_len: 1
+  name: daily_index
+  optimizer:
+    lr: 0.001
+    type: Adam
+  reduce_ratio: 0.8
+  seq_len: 1
+  task:
+    type: Regression
+    use_bias: false
+  type: LinearRegression
+
+params:
+  loss_len: 1
+  num_targets: 1
+  reshape_metric: normal
+  runner_type: normal
+  seq_len: 1
+  window: true
+
+rolling_params:
+  base:
+    batch_size: 1024
+    optimizer:
+      lr: 0.0001
+      type: Adam
+      weight_decay: 1.0e-05
+  finetune:
+    batchdays: 60
+    batch_size: 1024
+    max_epochs: 1
+    optimizer:
+      lr: 2.0e-05
+      type: Adam
+      weight_decay: 1.0e-05
+    tiny_batch_size: 1024

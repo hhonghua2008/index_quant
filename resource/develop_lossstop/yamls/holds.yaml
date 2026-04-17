@@ -1,0 +1,44 @@
+# Hold 生成 + 回测 配置
+# 流程: holds 生成 hold_top.csv -> backtest 跑 PnL
+# 用法: python holds/run.py --config ./yamls/holds/holds.yaml
+
+# ==================== 路径配置 ====================
+base_dir: ./run_dir/offline
+date: 20260212
+hold_output_dir: null  # 默认 base_dir/date/holds
+hold_output: hold_top.csv
+#usim_path: ./run_dir/offline/usim # 默认 base_dir/date/usim，用于止损时加载 open/vwap 价格
+
+# ==================== Hold 策略配置 ====================
+strategy: TopkDropoutStrategy  # TopkStrategy | TopkDropoutStrategy
+topk: 20
+n_drop: 5  # TopkDropoutStrategy 时有效
+weight_method: equal
+
+vol_scaling:
+  enabled: false
+  window: 60
+  source: close
+  floor: 0.0001
+
+# 类约束：每个类最多选 N 只股票（需 usim_path）
+# class_type: industry | trindustry | index
+#   industry/trindustry: 行业约束，从 industry/*.npy 加载
+#   index: 指数约束，每个指数最多 N 只，需 class_indices 指定指数列表
+# max_stocks_per_class: 3    # 不配置或 0 表示不限制（max_stocks_per_industry 向后兼容）
+# class_type: industry       # 默认 industry
+# class_indices: [ZZ500, HS300]  # 仅 class_type=index 时有效，可省略则用 index_pool.indices
+
+# 可选：对加权 signal 做 rolling 平滑
+signal_smooth_n: 4
+
+# ==================== 止损策略（可选，由 develop.yaml 注入）====================
+# stop_loss.enabled=true 时需 usim_path
+# stop_loss: { enabled, cost_price_type, pct_threshold, min_hold_days, time_stop_days, cooldown_days }
+
+# pred 路径（单文件或 pred_signals 多文件加权）
+#pred_path: null  # 默认 base_dir/date/predictions/pred_daily_m/daily_m.csv
+#pred_signals:
+#  - file: predictions/pred_daily_m/daily_m.csv
+#    weight: 1.0
+

@@ -1,0 +1,7 @@
+exp_name,description,train_ic,eval_ic,predict_ic,pnl,maxdown,sharpe,status,timestamp
+exp1_H_vwap,短期 2 天 VWAP,N/A,,,,predict_failed,2026-03-02 09:14:31
+exp2_M_vwap,中期 5 天 VWAP(基准),N/A,,,,predict_failed,2026-03-02 09:15:05
+exp3_L_vwap,长期 21 天 VWAP,N/A,,,,predict_failed,2026-03-02 09:15:38
+exp4_H_open,2 天开盘,N/A,,,,predict_failed,2026-03-02 09:16:12
+exp5_M_open,5 天开盘,N/A,,,,predict_failed,2026-03-02 09:16:46
+exp6_L_open,21 天开盘,N/A,,,,predict_failed,2026-03-02 09:17:21

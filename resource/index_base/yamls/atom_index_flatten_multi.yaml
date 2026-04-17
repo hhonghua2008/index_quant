@@ -1,0 +1,189 @@
+# Atom day-level multi-output regression:
+# each day is one sample, 10 index features are flattened, and the model predicts 10 values together.
+
+data:
+  predict:
+    upath: ./run_dir/index/usim/
+    batch_size: 1024
+    data_type: FlattenIndexDataSet
+    drop_if_all: true
+    target_label_idx: 0
+    export_result_dir: ./run_dir/index/atom/predictions/pred_index_flatten_multi/
+    export_result_per_batch: 100000000000
+    model_path: ./run_dir/index/atom/model/atom_index_flatten_multi.best.pth.tar
+    sample_list: &id_index_flatten_samp
+    - label
+    - fea_index
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20250101
+    end_date: 20251231
+    subdataset_list: &id_index_flatten_sub
+    - label:
+        data_path: ./run_dir/index/features/index_label
+        data_pattern: label.npy
+        data_type: mdnpy
+        shape:
+        - 999001
+        - 999002
+        - 999004
+        subdataset_type: PlainMetaSet
+        username: index_only
+    - fea_index:
+        data_path: ./run_dir/index/features/index_m
+        data_pattern: features.npy
+        data_type: mdnpy
+        shape:
+        - 999001
+        - 999002
+        - 999003
+        subdataset_type: PlainMetaSet
+        username: index_only
+    username: index_only
+    valid: ./run_dir/index/features/index_label/valid.npy
+    window: true
+
+  eval:
+    batch_size: 1024
+    data_type: FlattenIndexDataSet
+    drop_if_all: true
+    target_label_idx: 0
+    model_path: ./run_dir/index/atom/checkpoint/atom_index_flatten_multi.best.pth.tar
+    sample_list: *id_index_flatten_samp
+    sampler:
+      shuffle: false
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20250101
+    end_date: 20251231
+    subdataset_list: *id_index_flatten_sub
+    username: index_only
+    valid: ./run_dir/index/features/index_label/valid.npy
+    window: true
+
+  train:
+    batch_size: 1024
+    data_type: FlattenIndexDataSet
+    drop_if_all: true
+    target_label_idx: 0
+    sample_list: *id_index_flatten_samp
+    sampler:
+      shuffle: true
+      type: DistributedBatchSampler
+    seq_len: 1
+    start_date: 20230101
+    end_date: 20241231
+    subdataset_list: *id_index_flatten_sub
+    username: index_only
+    valid: ./run_dir/index/features/index_label/valid.npy
+    window: true
+
+features:
+  all_features:
+  - fea_index
+  feature_defs:
+    fea_index:
+      dimension: 999005
+      group:
+      - nasnet
+      - dense_feat
+      idx: 0
+      type: DenseFeat
+
+labels:
+  all_labels:
+  - daily_H_vwap
+  label_defs:
+    daily_H_vwap:
+      dtype: null
+      idx: 0
+      shape: 999002
+      type: RegressionLabel
+
+main:
+  checkpoint_dir: ./run_dir/index/atom/checkpoint
+  checkpoint_frq: 100batch
+  checkpoint_mode: dormant
+  early_stop: false
+  gpu_id: 0
+  log_level: INFO
+  logs_path: ./run_dir/index/atom/logs/
+  logs_schema: ttt-line:logs
+  max_epochs: 20
+  mode: train
+  nfolder_rate: 0.1
+  output_group: default
+  output_path: ./run_dir/index/atom/model/
+  runner:
+    checkpoint: StockCheckPoint
+    evaluator: StockEvaluator
+    preprocessor: StockPreProcessor
+    tracer: StockTracer
+    trainer: StockTrainer
+  save_best: true
+  save_best_metric: PearsonCorrelation
+  tensorboard_path: ./run_dir/index/atom/tensorboard
+  user_tensorboard: false
+  world_size: ENV_WORLD_SIZE
+
+model:
+  c_ratio: 0
+  dropout_rate: 0
+  embedding_type: CompactEmbedding
+  hidden_units:
+  - 64
+  - 32
+  input:
+  - nasnet
+  input_dropout: 0
+  log_feq: 10
+  init_method: zero
+  loss_func:
+    type: ListNetLoss
+    length: 999002
+  metrics:
+    IR: {}
+    PearsonCorrelation:
+      long_only: false
+    PearsonCorrelationAll:
+      avg_len: 1
+    FlattenIC:
+      avg_len: 1
+  name: atom_index_flatten_multi
+  num_targets: 999002
+  optimizer:
+    lr: 0.001
+    type: Adam
+  reduce_ratio: 0.8
+  seq_len: 1
+  task:
+    type: Regression
+    use_bias: false
+  type: MLPHhhe
+
+params:
+  loss_len: 999002
+  num_targets: 999002
+  reshape_metric: normal
+  runner_type: normal
+  seq_len: 1
+  window: true
+
+rolling_params:
+  base:
+    batch_size: 1024
+    optimizer:
+      lr: 0.0001
+      type: Adam
+      weight_decay: 1.0e-05
+  finetune:
+    batchdays: 60
+    batch_size: 1024
+    max_epochs: 1
+    optimizer:
+      lr: 2.0e-05
+      type: Adam
+      weight_decay: 1.0e-05
+    tiny_batch_size: 1024

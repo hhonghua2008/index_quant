@@ -1,0 +1,18 @@
+# 在线交易配置：目标仓位 + 华泰证券 QMT
+# hold_top.csv：格式同 C:\Strategy\positions.csv，第一列为日期，其余列为股票代码，取最后一行作为当日目标权重
+hold_top_path: "C:/Strategy/positions.csv"
+
+# 持仓比例 (0~1)：只用总资产的该比例计算目标仓位，如 0.5 表示用 50% 总资产
+position_ratio: 1.0
+
+# 最小成交金额阈值（元）：买卖金额低于此值的委托改为 0 股，不报单
+min_trade_amount: 2000
+
+# 华泰证券 MiniQMT 相关（请按本机环境修改）
+huatai:
+  # MiniQMT 客户端 userdata_mini 目录的绝对路径
+  path: "C:/迅投极速策略交易系统交易终端 华泰证券QMT实盘/userdata_mini"
+  # 策略会话编号，不同策略使用不同 session_id
+  session_id: 123456
+  # 资金账号（华泰资金账号）
+  account_id: "你的资金账号"

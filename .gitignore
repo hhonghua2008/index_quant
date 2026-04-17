@@ -1,0 +1,12 @@
+.env
+stock_data
+online_data
+logs
+**/__pycache__
+*.log
+db
+output
+exceptions
+PearsonData.log
+yamls/searcher/config
+run_dir

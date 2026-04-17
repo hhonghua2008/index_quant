@@ -1,0 +1,12 @@
+# Trader 持仓分析配置
+# hold_path、upath、start_date、end_date 由 develop.py 自动填充
+
+upath: ''
+hold_path: ''
+start_date: null
+end_date: null
+init_cash: 1000000
+trade_fee: 0.001
+sell_tax: 0.001
+buy_price: open
+sell_price: open

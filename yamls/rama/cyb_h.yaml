@@ -1,0 +1,380 @@
+data:
+  utype: CnDailyUniv
+  upath: /Users/hehonghua/workshop/end2end/run_dir/offline/usim
+  start_date: 20110101
+  end_date: 20221230
+  backdays: 150
+  valid: CYB
+  base_data:
+    vwap_ret_2d: return/vwap_ret_2d.npy
+    vwap_ret_5d: return/vwap_ret_5d.npy
+    vwap_ret_21d: return/vwap_ret_21d.npy
+    open: BaseData/open.npy
+    high: BaseData/high.npy
+    low: BaseData/low.npy
+    close: BaseData/close.npy
+    close_prev: BaseData/close_prev.npy
+    change: BaseData/change.npy
+    pct_chg: BaseData/pct_chg.npy
+    amount: BaseData/amount.npy
+    vol: BaseData/vol.npy
+    tvr: BaseData/tvr.npy
+    tvr_f: BaseData/tvr_f.npy
+    volume_ratio: BaseData/volume_ratio.npy
+    pe: BaseData/pe.npy
+    pe_ttm: BaseData/pe_ttm.npy
+    pb: BaseData/pb.npy
+    ps: BaseData/ps.npy
+    ps_ttm: BaseData/ps_ttm.npy
+    dv_ratio: BaseData/dv_ratio.npy
+    dv_ttm: BaseData/dv_ttm.npy
+    total_share: BaseData/total_share.npy
+    float_share: BaseData/float_share.npy
+    free_share: BaseData/free_share.npy
+    total_mv: BaseData/total_mv.npy
+    circ_mv: BaseData/circ_mv.npy
+    adj_factor: BaseData/adj_factor.npy
+    open_ret: BaseData/open_ret.npy
+    close_ret: BaseData/close_ret.npy
+    vwap_ret: BaseData/vwap_ret.npy
+    asi_bfq: BaseData/asi_bfq.npy
+    asit_bfq: BaseData/asit_bfq.npy
+    atr_bfq: BaseData/atr_bfq.npy
+    bbi_bfq: BaseData/bbi_bfq.npy
+    bias1_bfq: BaseData/bias1_bfq.npy
+    bias2_bfq: BaseData/bias2_bfq.npy
+    bias3_bfq: BaseData/bias3_bfq.npy
+    boll_lower_bfq: BaseData/boll_lower_bfq.npy
+    boll_mid_bfq: BaseData/boll_mid_bfq.npy
+    boll_upper_bfq: BaseData/boll_upper_bfq.npy
+    brar_ar_bfq: BaseData/brar_ar_bfq.npy
+    brar_br_bfq: BaseData/brar_br_bfq.npy
+    cci_bfq: BaseData/cci_bfq.npy
+    cr_bfq: BaseData/cr_bfq.npy
+    dfma_dif_bfq: BaseData/dfma_dif_bfq.npy
+    dfma_difma_bfq: BaseData/dfma_difma_bfq.npy
+    dmi_adx_bfq: BaseData/dmi_adx_bfq.npy
+    dmi_adxr_bfq: BaseData/dmi_adxr_bfq.npy
+    dmi_mdi_bfq: BaseData/dmi_mdi_bfq.npy
+    dmi_pdi_bfq: BaseData/dmi_pdi_bfq.npy
+    downdays: BaseData/downdays.npy
+    updays: BaseData/updays.npy
+    dpo_bfq: BaseData/dpo_bfq.npy
+    madpo_bfq: BaseData/madpo_bfq.npy
+    ema_bfq_10: BaseData/ema_bfq_10.npy
+    ema_bfq_20: BaseData/ema_bfq_20.npy
+    ema_bfq_250: BaseData/ema_bfq_250.npy
+    ema_bfq_30: BaseData/ema_bfq_30.npy
+    ema_bfq_5: BaseData/ema_bfq_5.npy
+    ema_bfq_60: BaseData/ema_bfq_60.npy
+    ema_bfq_90: BaseData/ema_bfq_90.npy
+    emv_bfq: BaseData/emv_bfq.npy
+    maemv_bfq: BaseData/maemv_bfq.npy
+    expma_12_bfq: BaseData/expma_12_bfq.npy
+    expma_50_bfq: BaseData/expma_50_bfq.npy
+    kdj_bfq: BaseData/kdj_bfq.npy
+    kdj_d_bfq: BaseData/kdj_d_bfq.npy
+    kdj_k_bfq: BaseData/kdj_k_bfq.npy
+    ktn_down_bfq: BaseData/ktn_down_bfq.npy
+    ktn_mid_bfq: BaseData/ktn_mid_bfq.npy
+    ktn_upper_bfq: BaseData/ktn_upper_bfq.npy
+    lowdays: BaseData/lowdays.npy
+    topdays: BaseData/topdays.npy
+    ma_bfq_10: BaseData/ma_bfq_10.npy
+    ma_bfq_20: BaseData/ma_bfq_20.npy
+    ma_bfq_250: BaseData/ma_bfq_250.npy
+    ma_bfq_30: BaseData/ma_bfq_30.npy
+    ma_bfq_5: BaseData/ma_bfq_5.npy
+    ma_bfq_60: BaseData/ma_bfq_60.npy
+    ma_bfq_90: BaseData/ma_bfq_90.npy
+    macd_bfq: BaseData/macd_bfq.npy
+    macd_dea_bfq: BaseData/macd_dea_bfq.npy
+    macd_dif_bfq: BaseData/macd_dif_bfq.npy
+    mass_bfq: BaseData/mass_bfq.npy
+    ma_mass_bfq: BaseData/ma_mass_bfq.npy
+    mfi_bfq: BaseData/mfi_bfq.npy
+    mtm_bfq: BaseData/mtm_bfq.npy
+    mtmma_bfq: BaseData/mtmma_bfq.npy
+    obv_bfq: BaseData/obv_bfq.npy
+    psy_bfq: BaseData/psy_bfq.npy
+    psyma_bfq: BaseData/psyma_bfq.npy
+    roc_bfq: BaseData/roc_bfq.npy
+    maroc_bfq: BaseData/maroc_bfq.npy
+    rsi_bfq_12: BaseData/rsi_bfq_12.npy
+    rsi_bfq_24: BaseData/rsi_bfq_24.npy
+    rsi_bfq_6: BaseData/rsi_bfq_6.npy
+    taq_down_bfq: BaseData/taq_down_bfq.npy
+    taq_mid_bfq: BaseData/taq_mid_bfq.npy
+    taq_up_bfq: BaseData/taq_up_bfq.npy
+    trix_bfq: BaseData/trix_bfq.npy
+    trma_bfq: BaseData/trma_bfq.npy
+    vr_bfq: BaseData/vr_bfq.npy
+    wr_bfq: BaseData/wr_bfq.npy
+    wr1_bfq: BaseData/wr1_bfq.npy
+    xsii_td1_bfq: BaseData/xsii_td1_bfq.npy
+    xsii_td2_bfq: BaseData/xsii_td2_bfq.npy
+    xsii_td3_bfq: BaseData/xsii_td3_bfq.npy
+    xsii_td4_bfq: BaseData/xsii_td4_bfq.npy
+    up_limit: BaseData/up_limit.npy
+    down_limit: BaseData/down_limit.npy
+
+  get_data:
+    sector:
+      type: industry
+      kwargs:
+        industry: industry
+    industry:
+      type: industry
+      kwargs:
+        industry: trindustry
+
+sql:
+  table: DailyAlphas
+  options:
+    database: ./db/cyb_h.db
+    timeout: 100
+features:
+  open: open
+  high: high
+  low: low
+  close: close
+  close_prev: close_prev 
+  change: change
+  pct_chg: pct_chg
+  vol: vol # 成交量（手）
+  amount: amount # 成交额（千元）
+  tvr: tvr
+  tvr_f: tvr_f
+  volume_ratio: volume_ratio
+  pe: pe
+  pe_ttm: pe_ttm
+  pb: pb
+  ps: ps
+  ps_ttm: ps_ttm
+  dv_ratio: dv_ratio
+  dv_ttm: dv_ttm
+  total_share: total_share
+  float_share: float_share
+  free_share: free_share
+  total_mv: total_mv
+  circ_mv: circ_mv
+  adj_factor: adj_factor
+  asi_bfq: asi_bfq
+  asit_bfq: asit_bfq
+  atr_bfq: atr_bfq
+  bbi_bfq: bbi_bfq
+  bias1_bfq: bias1_bfq
+  bias2_bfq: bias2_bfq
+  bias3_bfq: bias3_bfq
+  boll_lower_bfq: boll_lower_bfq
+  boll_mid_bfq: boll_mid_bfq
+  boll_upper_bfq: boll_upper_bfq
+  brar_ar_bfq: brar_ar_bfq
+  brar_br_bfq: brar_br_bfq
+  cci_bfq: cci_bfq
+  cr_bfq: cr_bfq
+  dfma_dif_bfq: dfma_dif_bfq
+  dfma_difma_bfq: dfma_difma_bfq
+  dmi_adx_bfq: dmi_adx_bfq
+  dmi_adxr_bfq: dmi_adxr_bfq
+  dmi_mdi_bfq: dmi_mdi_bfq
+  dmi_pdi_bfq: dmi_pdi_bfq
+  downdays: downdays
+  updays: updays
+  dpo_bfq: dpo_bfq
+  madpo_bfq: madpo_bfq
+  ema_bfq_10: ema_bfq_10
+  ema_bfq_20: ema_bfq_20
+  ema_bfq_250: ema_bfq_250
+  ema_bfq_30: ema_bfq_30
+  ema_bfq_5: ema_bfq_5
+  ema_bfq_60: ema_bfq_60
+  ema_bfq_90: ema_bfq_90
+  emv_bfq: emv_bfq
+  maemv_bfq: maemv_bfq
+  expma_12_bfq: expma_12_bfq
+  expma_50_bfq: expma_50_bfq
+  kdj_bfq: kdj_bfq
+  kdj_d_bfq: kdj_d_bfq
+  kdj_k_bfq: kdj_k_bfq
+  ktn_down_bfq: ktn_down_bfq
+  ktn_mid_bfq: ktn_mid_bfq
+  ktn_upper_bfq: ktn_upper_bfq
+  lowdays: lowdays
+  topdays: topdays
+  ma_bfq_10: ma_bfq_10
+  ma_bfq_20: ma_bfq_20
+  ma_bfq_250: ma_bfq_250
+  ma_bfq_30: ma_bfq_30
+  ma_bfq_5: ma_bfq_5
+  ma_bfq_60: ma_bfq_60
+  ma_bfq_90: ma_bfq_90
+  macd_bfq: macd_bfq
+  macd_dea_bfq: macd_dea_bfq
+  macd_dif_bfq: macd_dif_bfq
+  mass_bfq: mass_bfq
+  ma_mass_bfq: ma_mass_bfq
+  mfi_bfq: mfi_bfq
+  mtm_bfq: mtm_bfq
+  mtmma_bfq: mtmma_bfq
+  obv_bfq: obv_bfq
+  psy_bfq: psy_bfq
+  psyma_bfq: psyma_bfq
+  roc_bfq: roc_bfq
+  maroc_bfq: maroc_bfq
+  rsi_bfq_12: rsi_bfq_12
+  rsi_bfq_24: rsi_bfq_24
+  rsi_bfq_6: rsi_bfq_6
+  taq_down_bfq: taq_down_bfq
+  taq_mid_bfq: taq_mid_bfq
+  taq_up_bfq: taq_up_bfq
+  trix_bfq: trix_bfq
+  trma_bfq: trma_bfq
+  vr_bfq: vr_bfq
+  wr_bfq: wr_bfq
+  wr1_bfq: wr1_bfq
+  xsii_td1_bfq: xsii_td1_bfq
+  xsii_td2_bfq: xsii_td2_bfq
+  xsii_td3_bfq: xsii_td3_bfq
+  xsii_td4_bfq: xsii_td4_bfq
+  up_limit: up_limit
+  down_limit: down_limit
+  open_ret: open_ret
+  close_ret: close_ret
+  vwap_ret: vwap_ret
+  float_ratio: float_share / total_share
+  total_mv: close * total_share
+  float_mv: close * float_share
+  tvr_ratio: tvr / float_share / 100
+  hl: (high - low) / 2
+  mid: (high - low) / (high + low)
+groups:
+  sector: torch.where(sector < 0, sector.new_tensor(0), sector + 1)
+  industry: torch.where(industry< 0, industry.new_tensor(0), industry + 1)
+transform:
+- CsZscoreTransform
+target_transform:
+- CsZscoreTransform
+- type: ClipTransform
+  min: -100
+  max: 100
+target: vwap_ret_2d
+data_type: feature
+delay: 0
+suggest:
+  functors:
+    #  - '*CsFunctor'
+    #- '*TsFunctor'
+  candidates_per_round: 100
+  max_height: 3
+  max_alphas: 200
+  params:
+    csgroup:
+      type: categorical
+      kwargs:
+        choices:
+        - sector
+        - industry
+    weight:
+      type: float
+      kwargs:
+        low: 0
+        high: 1
+        step: 0.05
+    timestep:
+    - condition: issubclass(functor, rama.expressions.TsSlowFunctor)
+      type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    - type: int
+      kwargs:
+        low: 1
+        high: 50
+        log: true
+    exponent:
+      type: float
+      kwargs:
+        low: 0.5
+        high: 2
+        log: true
+        #start_with_alphas:
+        #- abs(mid)
+        #- cmp(close_ret,ts_mean(close_ret;29))
+        #- cmp(sgn(hl),vwap_ret)
+        #- cs_mean(log1p(volume);industry)
+        #- cs_mean(ts_lr_pred(close_ret;32);sector)
+        #- cs_zscore(close;industry)
+        #- cs_zscore(open;industry)
+        #- div(close,ts_lr_pred(volume;45))
+        #- div(vwap_ret,abs(mid))
+        #- div(vwap_ret,close_ret)
+        #- div(log1p(volume),ts_cmp(mid;1))
+        #- div(ts_cmp(mid;1),low)
+        #- div(ts_mean(close_ret;29),sgn(hl))
+        #- log1p(volume)
+        #- max(sgn(hl),close_ret)
+        #- min(close,close_ret)
+        #- min(sgn(hl),open)
+        #- min(sgn(hl),ts_lr_pred(close_ret;32))
+        #- mul(sub(low,close),ts_lr_res(close_ret;19))
+        #- mul(ts_cmp_all(low;17),ts_cmp(mid;1))
+        #- mul(ts_return(volume;28),mid)
+        #- neg(vwap_ret)
+        #- pow(ts_lr_res(close_ret;19);0.88)
+        #- rdiff(open,close)
+        #- rdiff(tvr,close)
+        #- rdiff(sub(low,close),open)
+        #- rdiff(ts_std(high;38),ts_mean(close_ret;29))
+        #- sgn(hl)
+        #- sgn(sub(low,close))
+        #- sub(low,close)
+        #- ts_argmax(close;5)
+        #- ts_argmax(open_ret;5)
+        #- ts_argmax(sgn(hl);9)
+        #- ts_argmin(high;33)
+        #- ts_auto_lr_pred(log1p(volume);17)
+        #- ts_auto_lr_res(log1p(volume);15)
+        #- ts_bollinger_relative_count(close;29)
+        #- ts_cmp(mid;1)
+        #- ts_cmp_all(low;17)
+        #- ts_delay(sub(low,close);2)
+        #- ts_delay(ts_lr_res(close_ret;19);3)
+        #- ts_diff_to_spread(open_ret;4)
+        #- ts_is_max(mid;1)
+        #- ts_lr_bias(vwap_ret;1)
+        #- ts_lr_bias(ts_lr_res(open_ret;6);23)
+        #- ts_lr_bias(ts_mean(close_ret;29);2)
+        #- ts_lr_pred(close_ret;32)
+        #- ts_lr_pred(volume;45)
+        #- ts_lr_pred(sub(low,close);1)
+        #- ts_lr_res(close_ret;19)
+        #- ts_lr_res(open_ret;6)
+        #- ts_lr_res(log1p(volume);1)
+        #- ts_lr_res(ts_mean(close_ret;29);5)
+        #- ts_lw_mean(rdiff(open,close);6)
+        #- ts_mean(close_ret;17)
+        #- ts_mean(close_ret;29)
+        #- ts_mean(ts_return(volume;3);22)
+        #- ts_min(ts_lr_res(close_ret;19);4)
+        #- ts_minmax_norm(open;21)
+        #- ts_ratio(low;2)
+        #- ts_ratio(tvr;6)
+        #- ts_return(close_ret;5)
+        #- ts_return(volume;28)
+        #- ts_return(volume;3)
+        #- ts_return(rdiff(tvr,close);29)
+        #- ts_return(sub(low,close);3)
+        #- ts_return(ts_mean(close_ret;17);21)
+        #- ts_rms_diff(log1p(volume);15)
+        #- ts_spread(low;2)
+        #- ts_std(high;38)
+        #- ts_std(log1p(volume);38)
+        #- ts_std(log1p(volume);4)
+        #- ts_std(log1p(volume);8)
+        #- ts_std(ts_is_max(mid;1);43)
+        #- ts_sum(ts_mean(close_ret;17);16)
+        #- ts_wmean(open_ret;28)
+        #- ts_zscore(log1p(volume);33)
+

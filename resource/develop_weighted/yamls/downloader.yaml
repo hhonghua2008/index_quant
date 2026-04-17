@@ -1,0 +1,16 @@
+# Downloader 配置（OpenClaw）
+# 继承 yamls/downloader/downloader.yaml 结构，pipeline 会覆盖 raw_data_path、start_date、end_date
+raw_data_path: ./run_dir/offline/raw_data
+start_date: 20200101
+end_date: 20251231
+incremental: true
+download_market: true
+download_daily_basic: true
+download_finance: true
+download_industry: true
+download_index: true
+download_st_info: true
+downloader:
+  index:
+    HS300: 000300.SH
+    ZZ500: 000905.SH
